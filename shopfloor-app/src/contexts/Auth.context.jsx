@@ -88,7 +88,7 @@ export const AuthProvider = ({ children }) => {
       loading: loginLoading || userLoading || registerLoading,
       isAuthed: Boolean(token),
       ready: !userLoading,
-      role: user?.rol,
+      role: user?.role,
       login,
       logout,
       register,

@@ -35,7 +35,7 @@ const SiteDetails = () => {
     error: siteError,
     isLoading: siteLoading,
   } = useSWR(id ? `sites/${idAsNumber}` : null, getById);
-    
+
   return (
     <>
       <AsyncData error={siteError} loading={siteLoading}>
@@ -43,7 +43,7 @@ const SiteDetails = () => {
           <PageHeader title={`Site | ${site.sitename}`} onBackClick={handleOnClickBack}/>
           <div className="flex gap-4 items-center">
             <GenericButton icon={FaMapMarkedAlt} onClick={handleShowGrondplan} text="Bekijk grondplan"/>
-            {role === 'VERANTWOORDELIJKE' &&
+            {role == 'VERANTWOORDELIJKE' &&
               <GenericButton icon={IoMdAddCircleOutline} onClick={handleAddMachine} text="Machine toevoegen"/>
             }
           </div>
