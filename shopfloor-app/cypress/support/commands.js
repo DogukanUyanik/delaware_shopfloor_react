@@ -50,7 +50,7 @@ Cypress.Commands.add('login', (email, password) => {
 });
 
 Cypress.Commands.add('loginAsManager', () => {
-  cy.login('robert.devree@hotmail.com', '123456789');
+  cy.login('bob.manager@example.com', '123456789');
 });
 
 Cypress.Commands.add('loginAsVerantwoordelijke', () => {

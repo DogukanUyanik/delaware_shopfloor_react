@@ -21,7 +21,7 @@ describe('SiteToevoegen Page Tests', () => {
   });
 
   it('should submit the form successfully', () => {
-    cy.get('[data-cy="site-name"]').type('Test Site');
+    cy.get('[data-cy="site-name"]').debug().type('Test Site');
     cy.get('[data-cy="verantwoordelijke-select"]').select('Davis');
     cy.get('[data-cy="submit-button"]').click();
     cy.wait('@createSite');
