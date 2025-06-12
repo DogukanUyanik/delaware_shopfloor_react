@@ -103,7 +103,7 @@ export default function AddOrEditSite() {
     navigate('/sites');
   };
   
-  const pageTitle = isNewSite ? 'Nieuwe site toevoegen' : `${formData.naam} wijzigen`;
+  const pageTitle = isNewSite ? 'Nieuwe site toevoegen' : `${formData.sitename} wijzigen`;
   
   const isLoading = (!isNewSite && !siteData && !siteError) 
   || (!usersData && !usersError) || siteLoading || usersLoading;

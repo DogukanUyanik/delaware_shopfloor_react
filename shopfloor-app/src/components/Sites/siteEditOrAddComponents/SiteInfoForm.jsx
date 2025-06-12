@@ -5,8 +5,8 @@ export default function SiteInfoForm({ formData, verantwoordelijken, onChange })
         <label className="block text-gray-700 mb-2">Naam</label>
         <input
           type="text"
-          name="naam"
-          value={formData.naam}
+          name="sitename"
+          value={formData.sitename}
           onChange={onChange}
           className="w-full p-2 border rounded"
           placeholder="naam van de site"
