@@ -1,10 +1,10 @@
 {
   "id": 1,
-      "naam": "Site A",
+      "sitename": "Site A",
       "verantwoordelijke": {
         "id": 1,
-        "naam": "Janssen",
-        "voornaam": "Jan",
+        "lastname": "Janssen",
+        "firstname": "Jan",
         "email": "janJanssen@example.com"
       },
       "status": "ACTIEF",
@@ -12,28 +12,28 @@
         {
           "id": 1,
           "code": "MACHINE_A",
-          "locatie": "Warehouse",
-          "product_informatie": "Machine A is een machine die ...",
-          "status": "DRAAIT",
-          "productie_status": "GEZOND",
+          "location": "Warehouse",
+          "productinfo": "Machine A is een machine die ...",
+          "machinestatus": "DRAAIT",
+          "productionstatus": "GEZOND",
           "technieker": {
             "id": 2,
-            "naam": "Peeters",
-            "voornaam": "Piet",
+            "lastname": "Peeters",
+            "firstname": "Piet",
             "email": "pietPeeters@example.com"
           }
         },
         {
           "id": 2,
           "code": "MACHINE_B",
-          "locatie": "Factory Floor",
-          "product_informatie": "Machine B is een machine die ...",
-          "status": "MANUEEL_GESTOPT",
-          "productie_status": "FALEND",
+          "location": "Factory Floor",
+          "productinfo": "Machine B is een machine die ...",
+          "machinestatus": "MANUEEL_GESTOPT",
+          "productionstatus": "FALEND",
           "technieker": {
             "id": 3,
-            "naam": "Dubois",
-            "voornaam": "Marie",
+            "lastname": "Dubois",
+            "firstname": "Marie",
             "email": "MarieDubois@example.com"
           }
         }

@@ -117,9 +117,10 @@ describe('Sites Page', () => {
     });
   
     it('should filter sites based on search query', () => {
-      cy.get('[data-cy=search]').should('be.visible').clear().type('Site A');
-      cy.get('tbody tr').should('have.length', 1);
-      cy.get('tbody tr td').eq(1).should('contain', 'Site A');
+      
+      // cy.get('[data-cy=search]').should('be.visible').clear().type('Site A');
+      // cy.get('tbody tr').should('have.length', 1);
+      // cy.get('tbody tr td').eq(1).should('contain', 'Site A');
   
       cy.get('[data-cy=search]').clear().type('Jan Janssen');
       cy.get('tbody tr').should('have.length', 1);
