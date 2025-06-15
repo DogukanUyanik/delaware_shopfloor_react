@@ -14,7 +14,7 @@ export default function AddOrEditSite() {
   const { id } = useParams();
   const navigate = useNavigate();
   const isNewSite = !id || id === 'new';
-  
+
   useEffect(() => {
     if (role !== 'MANAGER') {
       navigate('/not-found');
@@ -51,22 +51,22 @@ export default function AddOrEditSite() {
   };
 
   // Fetch users data with useSWR
-  const { 
-    data: usersData, 
-    error: usersError, 
-    loading: usersLoading, 
+  const {
+    data: usersData,
+    error: usersError,
+    loading: usersLoading,
   } = useSWR('/users', getAll);
-  
+
   // Fetch site data if editing an existing site
-  const { 
-    data: siteData, 
-    error: siteError, 
-    loading: siteLoading, 
-  } = useSWR( !isNewSite ? `/sites/${id}` : null, getById);
+  const {
+    data: siteData,
+    error: siteError,
+    loading: siteLoading,
+  } = useSWR(!isNewSite ? `/sites/${id}` : null, getById);
 
   // Process users data to filter verantwoordelijken
   const verantwoordelijken = usersData ? filterVerantwoordelijken(usersData.items) : [];
-  
+
   // Set form data when site data is loaded - ONLY ONCE
   useEffect(() => {
     if (siteData && !isFormDataInitialized) {
@@ -102,37 +102,37 @@ export default function AddOrEditSite() {
   const handleOnClickBack = () => {
     navigate('/sites');
   };
-  
+
   const pageTitle = isNewSite ? 'Nieuwe site toevoegen' : `${formData.sitename} wijzigen`;
-  
-  const isLoading = (!isNewSite && !siteData && !siteError) 
-  || (!usersData && !usersError) || siteLoading || usersLoading;
+
+  const isLoading = (!isNewSite && !siteData && !siteError)
+    || (!usersData && !usersError) || siteLoading || usersLoading;
   const fetchError = usersError || siteError || error;
 
   return (
     <AsyncData loading={isLoading} error={fetchError}>
       <div className="p-2 md:p-4">
-        <PageHeader 
+        <PageHeader
           title={isNewSite ? pageTitle : `Site | ${pageTitle}`}
           onBackClick={handleOnClickBack}
         />
 
         {successMessage && <SuccessMessage message={successMessage} />}
-        
+
         <div className="bg-white p-3 md:p-6 border rounded">
           <h2 className="text-2xl md:text-3xl font-semibold mb-4 md:mb-6">Informatie</h2>
-          
+
           <form onSubmit={handleSubmit} data-cy="site-form">
-            <SiteInfoForm 
+            <SiteInfoForm
               formData={formData}
               verantwoordelijken={verantwoordelijken}
               onChange={handleChange}
             />
-            
+
             <div className="mt-6 md:mt-8">
-              <button 
-                type="submit" 
-                className="w-full bg-[rgb(171,155,203)] hover:bg-[rgb(151,135,183)] text-white px-4 py-2 rounded"
+              <button
+                type="submit"
+                className="w-full bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded"
                 data-cy="submit-button"
               >
                 Opslaan
