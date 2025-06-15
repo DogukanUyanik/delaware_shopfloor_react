@@ -15,15 +15,15 @@ export default function AddOrEditMachine() {
       navigate('/not-found');
     }
   }, [role, navigate]);
-  
+
   const { id } = useParams();
   const machineId = id;
   const isNewMachine = !machineId || machineId === 'new';
-  
+
   const [successMessage, setSuccessMessage] = useState('');
   const [error, setError] = useState(null);
   const [isFormDataInitialized, setIsFormDataInitialized] = useState(false);
-  
+
   const [formData, setFormData] = useState({
     code: '',
     machinestatus: 'DRAAIT',
@@ -69,9 +69,9 @@ export default function AddOrEditMachine() {
   }, [machineData, isFormDataInitialized]);
 
   // Determine loading and error states
-  const isLoading = (!isNewMachine && !machineData && !machineError) || 
-                   (!techniekersData && !techniekersError) || 
-                   (!sitesData && !sitesError);
+  const isLoading = (!isNewMachine && !machineData && !machineError) ||
+    (!techniekersData && !techniekersError) ||
+    (!sitesData && !sitesError);
   const fetchError = machineError || techniekersError || sitesError || error;
 
   const handleChange = (e) => {
@@ -81,7 +81,7 @@ export default function AddOrEditMachine() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     try {
       const machineUpdateData = {
         code: formData.code,
@@ -94,7 +94,7 @@ export default function AddOrEditMachine() {
         product_naam: formData.product_naam,
         productinfo: formData.productinfo,
       };
-      
+
       if (isNewMachine) {
         await createMachine(machineUpdateData);
         setSuccessMessage('Machine succesvol toegevoegd!');
@@ -102,13 +102,13 @@ export default function AddOrEditMachine() {
         await updateMachine(machineId, machineUpdateData);
         setSuccessMessage('Machine succesvol bijgewerkt!');
       }
-      
+
     } catch (err) {
       console.error(`${isNewMachine ? 'Creation' : 'Update'} failed:`, err);
       setError(`Er is een fout opgetreden bij het ${isNewMachine ? 'toevoegen' : 'bijwerken'} van de machine.`);
     }
   };
-  
+
   const handleOnClickBack = () => {
     navigate(-1);
   };
@@ -119,44 +119,44 @@ export default function AddOrEditMachine() {
     <AsyncData loading={isLoading} error={fetchError}>
       <div className="p-2 md:p-4">
         <PageHeader title={pageTitle} onBackClick={handleOnClickBack} />
-        
+
         {successMessage && <SuccessMessage message={successMessage} />}
-        
+
         <div className="bg-white p-3 md:p-6 border rounded">
           <h2 className="text-2xl md:text-3xl font-semibold mb-4 md:mb-6">Machine Informatie</h2>
-          
+
           <form onSubmit={handleSubmit} data-cy="machine-form">
             <div className="mb-4">
               <label htmlFor="code" className="block text-sm font-medium text-gray-700">Machine Code</label>
-              <input 
-                type="text" 
-                name="code" 
-                value={formData.code} 
-                onChange={handleChange} 
-                className="mt-1 p-2 border rounded w-full" 
+              <input
+                type="text"
+                name="code"
+                value={formData.code}
+                onChange={handleChange}
+                className="mt-1 p-2 border rounded w-full"
                 required
               />
             </div>
 
             <div className="mb-4">
               <label htmlFor="locatie" className="block text-sm font-medium text-gray-700">Locatie</label>
-              <input 
-                type="text" 
-                name="locatie" 
-                value={formData.location} 
-                onChange={handleChange} 
-                className="mt-1 p-2 border rounded w-full" 
+              <input
+                type="text"
+                name="locatie"
+                value={formData.location}
+                onChange={handleChange}
+                className="mt-1 p-2 border rounded w-full"
                 required
               />
             </div>
 
             <div className="mb-4">
               <label htmlFor="site_id" className="block text-sm font-medium text-gray-700">Site</label>
-              <select 
-                name="site_id" 
-                value={formData.site_id} 
-                onChange={handleChange} 
-                className="mt-1 p-2 border rounded w-full" 
+              <select
+                name="site_id"
+                value={formData.site_id}
+                onChange={handleChange}
+                className="mt-1 p-2 border rounded w-full"
                 required
               >
                 <option value="">Selecteer een site</option>
@@ -170,11 +170,11 @@ export default function AddOrEditMachine() {
 
             <div className="mb-4">
               <label htmlFor="technieker_id" className="block text-sm font-medium text-gray-700">Technieker</label>
-              <select 
-                name="technieker_id" 
-                value={formData.technician_id} 
-                onChange={handleChange} 
-                className="mt-1 p-2 border rounded w-full" 
+              <select
+                name="technieker_id"
+                value={formData.technician_id}
+                onChange={handleChange}
+                className="mt-1 p-2 border rounded w-full"
                 required
               >
                 <option value="">Selecteer een technieker</option>
@@ -185,28 +185,28 @@ export default function AddOrEditMachine() {
                 ))}
               </select>
             </div>
-            
+
             <div className="mb-4">
               <label htmlFor="product_naam" className="block text-sm font-medium text-gray-700">Product Naam</label>
-              <input 
-                type="text" 
-                name="product_naam" 
-                value={formData.product_naam} 
-                onChange={handleChange} 
-                className="mt-1 p-2 border rounded w-full" 
+              <input
+                type="text"
+                name="product_naam"
+                value={formData.product_naam}
+                onChange={handleChange}
+                className="mt-1 p-2 border rounded w-full"
                 required
               />
             </div>
-            
+
             <div className="mb-4">
               <label htmlFor="product_informatie" className="block text-sm font-medium text-gray-700">
                 Product Informatie
               </label>
-              <textarea 
-                name="product_informatie" 
-                value={formData.productinfo} 
-                onChange={handleChange} 
-                className="mt-1 p-2 border rounded w-full" 
+              <textarea
+                name="product_informatie"
+                value={formData.productinfo}
+                onChange={handleChange}
+                className="mt-1 p-2 border rounded w-full"
                 rows="3"
               />
             </div>
@@ -215,20 +215,20 @@ export default function AddOrEditMachine() {
               <label htmlFor="limiet_voor_onderhoud" className="block text-sm font-medium text-gray-700">
                 Aantal producten te produceren voor onderhoud
               </label>
-              <input 
-                type="number" 
-                name="limiet_voor_onderhoud" 
-                value={formData.limiet_voor_onderhoud} 
-                onChange={handleChange} 
-                className="mt-1 p-2 border rounded w-full" 
+              <input
+                type="number"
+                name="limiet_voor_onderhoud"
+                value={formData.limiet_voor_onderhoud}
+                onChange={handleChange}
+                className="mt-1 p-2 border rounded w-full"
                 required
               />
             </div>
 
             <div className="mt-6 md:mt-8">
-              <button 
-                type="submit" 
-                className="w-full bg-[rgb(171,155,203)] hover:bg-[rgb(151,135,183)] text-white px-4 py-2 rounded"
+              <button
+                type="submit"
+                className="w-full bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded"
                 data-cy="submit-button"
               >
                 Opslaan
