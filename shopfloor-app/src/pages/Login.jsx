@@ -8,6 +8,10 @@ import Loader from '../components/Loader.jsx';
 
 const Login = () => {
   const { search } = useLocation();
+
+  const params = new URLSearchParams(search);
+  const isLoggedOut = params.get('logout') === 'success';
+
   const { error, loading, login } = useAuth();
   const navigate = useNavigate();
 
@@ -38,6 +42,12 @@ const Login = () => {
        p-8 rounded-lg shadow-lg w-11/12 max-w-4xl">
         <div className="w-full md:w-1/2 p-6">
           <h2 className="text-2xl font-bold mb-4">WELKOM!</h2>
+          {isLoggedOut && (
+            <div className="mb-4 p-3 text-green-800 bg-green-100 border border-green-300 rounded">
+              Je bent succesvol uitgelogd.
+            </div>
+          )}
+
           <p className="text-gray-600 text-sm mb-4">
             Nog geen account? Contacteer je verantwoordelijke, manager of een administrator!
           </p>
