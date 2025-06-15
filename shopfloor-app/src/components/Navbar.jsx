@@ -102,7 +102,7 @@ const Navbar = () => {
 
         <div className="hidden md:block">
           <Link
-            to="/logout"
+            to="/login?logout=success"
             className="ml-4 px-4 py-2 bg-red-500 text-white 
             font-semibold rounded-lg hover:bg-red-600 transition duration-300"
           >

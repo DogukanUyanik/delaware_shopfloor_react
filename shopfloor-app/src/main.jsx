@@ -14,7 +14,6 @@ import SiteDetail from './pages/sites/SiteDetail.jsx';
 import SiteGrondplan from './pages/sites/SiteGrondplan.jsx';
 import { AuthProvider } from './contexts/Auth.context';
 import PrivateRoute from './components/PrivateRoute.jsx';
-import Logout from './pages/Logout.jsx';
 import AddOrEditSite from './pages/sites/AddOrEditSite.jsx';
 import AddOrEditMachine from './pages/machines/AddOrEditMachine.jsx';
 import OnderhoudenMachineOverzicht from './pages/onderhouden/OnderhoudenMachineOverzicht.jsx';
@@ -49,7 +48,7 @@ const router = createBrowserRouter([
         children: [
           {
             index: true,
-            element: <SitesOverzicht/>,
+            element: <SitesOverzicht />,
           },
           {
             path: ':id',
@@ -61,11 +60,11 @@ const router = createBrowserRouter([
           },
           {
             path: ':id/edit',
-            element: <AddOrEditSite/>,
+            element: <AddOrEditSite />,
           },
           {
             path: 'new',
-            element: <AddOrEditSite/>,
+            element: <AddOrEditSite />,
           },
         ],
       },
@@ -83,15 +82,15 @@ const router = createBrowserRouter([
           },
           {
             path: ':id/edit',
-            element: <AddOrEditMachine/>,
+            element: <AddOrEditMachine />,
           },
           {
             path: ':id/onderhouden',
-            element: <OnderhoudenMachineOverzicht/>,
+            element: <OnderhoudenMachineOverzicht />,
           },
           {
             path: 'new',
-            element: <AddOrEditMachine/>,
+            element: <AddOrEditMachine />,
           },
         ],
       },
@@ -106,9 +105,6 @@ const router = createBrowserRouter([
         ],
       },
       {
-        path: '/logout', element: <Logout />,
-      },
-      {
         path: '*', element: <NotFound />,
       },
       {
@@ -117,7 +113,7 @@ const router = createBrowserRouter([
       },
     ],
   },
-  
+
   {
     path: '/login',
     element: <Login />,
