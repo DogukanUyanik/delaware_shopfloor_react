@@ -5,6 +5,7 @@ import { getDashboardByUserID, deleteById, post, getAll, getById } from '../api'
 import AsyncData from '../components/AsyncData';
 import useSWRMutation from 'swr/mutation';
 import { useAuth } from '../contexts/auth';
+import { mutate } from 'swr';
 
 const Dashboard = () => {
   const { user } = useAuth();
@@ -47,12 +48,11 @@ const Dashboard = () => {
 
   const addKPI = async (kpi_id) => {
     if (!user_id) return;
-
     try {
       await addKPIToDashboard({ user_id, kpi_id });
-      window.location.reload();
+      mutate(user_id);
     } catch (error) {
-      console.error(`Error trying to add KPI to dashboard: ${error}`);
+      console.error('Error adding KPI:', error);
       console.error(addKPIError);
     }
   };
@@ -63,7 +63,7 @@ const Dashboard = () => {
       if (!dashboard) return;
 
       await deleteKPI(dashboard.id);
-      window.location.reload();
+      mutate(user_id);
     } catch (error) {
       console.error(error);
       console.error(deleteError);
