@@ -18,7 +18,10 @@ import { useNavigate } from 'react-router-dom';
 import { StatusDisplay } from '../../components/genericComponents/StatusDisplay';
 
 const Tile = ({ id, title, content, onDelete, graphType, machines, onderhouden }) => {
-  const { data: kpiWaarden = [], loading, error } = useSWR(`kpi/${id}/kpiwaarden`, getById);
+  const { data: kpiWaarden = [], loading, error } = useSWR(
+    id ? `kpi/${id}/kpiwaarden` : null,
+    getById,
+  );
   const [selectedSite, setSelectedSite] = useState(null);
 
   const { user } = useAuth();
@@ -49,7 +52,6 @@ const Tile = ({ id, title, content, onDelete, graphType, machines, onderhouden }
   datum.toISOString();
 
   const renderGraph = () => {
-
     switch (graphType) {
       case 'BARHOOGLAAG':
         return (
@@ -305,7 +307,9 @@ const Tile = ({ id, title, content, onDelete, graphType, machines, onderhouden }
         const onderhoudList = onderhouden.items;
 
         const gefilterdeOnderhouden = onderhoudList.filter(
-          (onderhoud) => kpiIds.includes(onderhoud.id) && onderhoud.technieker.id === user_id,
+          (onderhoud) =>
+            kpiIds.includes(onderhoud.id) &&
+            onderhoud.technieker?.id === user_id,
         );
 
         return (
@@ -316,7 +320,11 @@ const Tile = ({ id, title, content, onDelete, graphType, machines, onderhouden }
                   <div
                     key={onderhoud.id}
                     className="min-w-max border rounded-lg p-4 bg-gray-50 shadow cursor-pointer"
-                    onClick={() => navigate(`/machines_onderhouden/${onderhoud.machine_id}`)}
+                    onClick={() => {
+                      const path = `/machines/${onderhoud.machine_id}/onderhouden`;
+                      console.log('Navigeren naar:', path);
+                      navigate(path);
+                    }}
                   >
                     <h3 className="text-lg font-semibold text-blue-600">
                       Onderhoud {onderhoud.id}
