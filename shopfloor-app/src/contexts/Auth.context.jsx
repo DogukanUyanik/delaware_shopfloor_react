@@ -7,13 +7,14 @@ import {
 import useSWRMutation from 'swr/mutation';
 import * as api from '../api';
 import useSWR from 'swr';
+import { mutate } from 'swr';
 
 export const JWT_TOKEN_KEY = 'jwtToken';
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem(JWT_TOKEN_KEY));
-  
+
   const {
     data: user, loading: userLoading, error: userError,
   } = useSWR(token ? 'users/me' : null, api.getById);
@@ -77,8 +78,8 @@ export const AuthProvider = ({ children }) => {
 
   const logout = useCallback(() => {
     setToken(null);
-
     localStorage.removeItem(JWT_TOKEN_KEY);
+    mutate('users/me', null, false);
   }, []);
 
   const value = useMemo(
