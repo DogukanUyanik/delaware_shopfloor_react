@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import AsyncData from './AsyncData';
 import { getAll } from '../api/index';
 import NotificatieNavbar from './Notificaties/NotificatiesNavbar';
@@ -11,6 +11,14 @@ const Navbar = () => {
   const { user } = useAuth();
   const volledigeNaam = user ? user.firstname + ' ' + user.lastname : null;
   const functie = user ? user.role.charAt(0).toUpperCase() + user.role.slice(1).toLowerCase() : null;
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+
+  const uitloggen = async () => {
+    logout();
+    navigate('/login?logout=success');
+    return;
+  };
 
   const {
     data: notificaties,
@@ -101,13 +109,13 @@ const Navbar = () => {
         </div>
 
         <div className="hidden md:block">
-          <Link
-            to="/login?logout=success"
+          <button
+            onClick={uitloggen}
             className="ml-4 px-4 py-2 bg-red-500 text-white 
-            font-semibold rounded-lg hover:bg-red-600 transition duration-300"
+            font-semibold rounded-lg hover:bg-red-600 transition duration-300 cursor-pointer"
           >
             Uitloggen
-          </Link>
+          </button>
         </div>
       </nav>
 
