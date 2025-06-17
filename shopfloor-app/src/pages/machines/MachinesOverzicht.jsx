@@ -5,6 +5,7 @@ import Information from '../../components/Information';
 import { IoInformationCircleOutline } from 'react-icons/io5';
 import PageHeader from '../../components/genericComponents/PageHeader';
 import MachineList from '../../components/machines/machineOverzichtComponents/MachineList';
+import { useTranslation } from 'react-i18next';
 
 const MachinesOverzicht = () => {
   const {
@@ -13,14 +14,15 @@ const MachinesOverzicht = () => {
     error,
   } = useSWR('machines', getAll);
 
+  const {t} = useTranslation();
+
   return (
     <>
       <PageHeader title="Overzicht machines" />
 
       <Information
         info={
-          'Hieronder vindt u een overzicht van machines.\
-          Klik op een machine om zijn onderhoudsgeschiedenis te bekijken.'
+          t('machine-overview-infobox')
         }
         icon={IoInformationCircleOutline}
       />

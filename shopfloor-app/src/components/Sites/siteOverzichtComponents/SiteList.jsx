@@ -6,8 +6,10 @@ import SiteListFilters from './SiteListFilters';
 import GenericTable from '../../genericComponents/GenericTable';
 import GenericListHeader from '../../genericComponents/GenericListHeader';
 import { useAuth } from '../../../contexts/auth';
+import { useTranslation } from 'react-i18next';
 
 export default function SiteList({data}) {
+  const {t} = useTranslation();
   const navigate = useNavigate();
   const { role } = useAuth();
   const [currentPage, setCurrentPage] = useState(1);
@@ -117,8 +119,8 @@ export default function SiteList({data}) {
           onSearch={handleSearch}
           limit={limit}
           onLimitChange={handleLimitChange}
-          searchPlaceholder="Zoek naar site, verantwoordelijke, ..."
-          listPageSizeSelectorPlaceholder="Aantal sites per pagina"
+          searchPlaceholder={t('sitelist.searchplaceholder')}
+          listPageSizeSelectorPlaceholder={t('sitelist.listpagesizeselectorplaceholder')}
         />
 
         <SiteListFilters 
@@ -135,17 +137,17 @@ export default function SiteList({data}) {
         <GenericTable
           data={paginatedSites}
           columns={{
-            'Nr.': 'id',
-            'Naam': 'sitename',
-            'Verantwoordelijke': 'verantwoordelijke',
-            'Status': 'status',
-            'Aantal machines': 'aantal_machines',
+            [t('number')]: 'id',
+            [t('site.name')]: 'sitename',
+            [t('site.responsible')]: 'verantwoordelijke',
+            [t('site-status')]: 'status',
+            [t('sites-machine-amount')]: 'aantal_machines',
           }}
           onSort={handleSort}
           onShow={handleShow}
           onEdit={role === 'MANAGER' ? handleEditSite : undefined}
           sortConfig={sortConfig}
-          emptyMessage="Er zijn geen sites beschikbaar."
+          emptyMessage={t('no-sites-available')}
           dataCyPrefix="site"
         />
 

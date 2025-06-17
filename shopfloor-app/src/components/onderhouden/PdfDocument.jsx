@@ -7,6 +7,8 @@ import {
   Image,
 } from '@react-pdf/renderer';
 import { convertStatus } from '../genericComponents/StatusConverter';
+import { useTranslation } from 'react-i18next';
+import { convertStatusI18n } from '../genericComponents/StatusConverterI18n';
 
 const styles = StyleSheet.create({
   image: {
@@ -117,40 +119,42 @@ const PdfDocument = ({ data, base64Logo }) => {
 
   const convertedStatus = convertStatus(data.rawStatus);
 
+  const {t} = useTranslation();
+
   return (
     <Document>
       <Page size="A4" style={styles.page}>
         <View style={styles.container}>
           <View style={styles.header}>
-            <Text style={styles.title}>Onderhoudsrapport</Text>
-            <Text style={styles.subTitle}>Machine: {data.machine.code}</Text>
+            <Text style={styles.title}>{t('maintenance.report')}</Text>
+            <Text style={styles.subTitle}>{t('machine')}: {data.machine.code}</Text>
           </View>
 
           <View style={styles.statusSection}>
-            <Text style={styles.statusLabel}>Status:</Text>
+            <Text style={styles.statusLabel}>{t('maintenance.status')}:</Text>
             <Text
               style={[
                 styles.statusValue,
                 { color: convertedStatus.color },
               ]}
             >
-              {String(convertedStatus.text)}
+              {String(convertStatusI18n(t, data.rawStatus))}
             </Text>
           </View>
 
           {/* Site Section */}
           <View style={styles.siteSection}>
-            <Text style={styles.title}>Site</Text>
+            <Text style={styles.title}>{t('site')}</Text>
             
             {/* Site Name */}
             <View style={styles.siteInfoRow}>
-              <Text style={styles.label}>Naam</Text>
+              <Text style={styles.label}>{t('site.name')}</Text>
               <Text style={styles.value}>{data.machine.site.sitename}</Text>
             </View>
 
             {/* Responsible Person */}
             <View style={styles.siteInfoRow}>
-              <Text style={styles.label}>Verantwoordelijke</Text>
+              <Text style={styles.label}>{t('site.responsible')}</Text>
               <Text style={styles.value}>
                 {`${data.machine.site.verantwoordelijke.firstname} ${data.machine.site.verantwoordelijke.lastname}`}
               </Text>
@@ -159,7 +163,7 @@ const PdfDocument = ({ data, base64Logo }) => {
             {/* Site Address (if available) */}
             {data.machine.site.adres && (
               <View style={styles.siteInfoRow}>
-                <Text style={styles.label}>Adres</Text>
+                <Text style={styles.label}>{t('site.address')}</Text>
                 <Text style={styles.value}>{data.machine.site.adres}</Text>
               </View>
             )}
@@ -167,34 +171,34 @@ const PdfDocument = ({ data, base64Logo }) => {
 
           {/* Maintenance Details Section */}
           <View style={styles.section}>
-            <Text style={styles.title}>Details onderhoud</Text>
+            <Text style={styles.title}>{t('maintenance-details')}</Text>
 
             <View style={styles.infoRow}>
-              <Text style={styles.label}>Nr.</Text>
+              <Text style={styles.label}>{t('number')}</Text>
               <Text style={styles.value}>{data.id}</Text>
             </View>
 
             <View style={styles.infoRow}>
-              <Text style={styles.label}>Starttijdstip</Text>
+              <Text style={styles.label}>{t('maintenance.starttime')}</Text>
               <Text style={styles.value}>{formatDateTime(data.startdate)}</Text>
             </View>
 
             <View style={styles.infoRow}>
-              <Text style={styles.label}>Eindtijdstip</Text>
+              <Text style={styles.label}>{t('maintenance.endttime')}</Text>
               <Text style={styles.value}>{formatDateTime(data.enddate)}</Text>
             </View>
 
             <View style={styles.infoRow}>
-              <Text style={styles.label}>Technieker</Text>
+              <Text style={styles.label}>{t('maintenance.technician')}</Text>
               <Text style={styles.value}>{data.technieker}</Text>
             </View>
 
             <View style={styles.infoRow}>
-              <Text style={styles.label}>Reden</Text>
+              <Text style={styles.label}>{t('maintenance.reason')}</Text>
               <Text style={styles.value}>{data.reason}</Text>
             </View>
 
-            <Text style={{ fontWeight: 'bold', marginBottom: 5 }}>Opmerkingen</Text>
+            <Text style={{ fontWeight: 'bold', marginBottom: 5 }}>{t('maintenance.comments')}</Text>
             <Text style={styles.opmerkingenBox}>{data.comments}</Text>
           </View>
 

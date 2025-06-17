@@ -2,6 +2,8 @@ import { useState, useEffect, useMemo } from 'react';
 import { StatusDisplay } from '../components/genericComponents/StatusDisplay';
 import { Link } from 'react-router-dom';
 import { convertStatus } from '../components/genericComponents/StatusConverter';
+import { useTranslation } from 'react-i18next';
+import { convertStatusI18n } from '../components/genericComponents/StatusConverterI18n';
 
 export default function useMachineData({
   rawData,
@@ -94,20 +96,24 @@ export default function useMachineData({
   const paginatedMachines = useMemo(() => {
     return paginateMachines(sortedMachines, currentPage, limit);
   }, [sortedMachines, currentPage, limit]);
+
+  const {t} = useTranslation();
   
   // Format machines for display
   const formattedPaginatedMachines = useMemo(() => {
     return paginatedMachines.map((machine) => ({
       id: machine.id,
       location: machine.location,
-      machinestatus: <StatusDisplay status={machine.rawStatus} />,
-      productionstatus: <StatusDisplay status={machine.rawProductieStatus} />,
+      machinestatus: <StatusDisplay status={machine.rawStatus} 
+        displaystatus={convertStatusI18n(t, machine.rawStatus)} />,
+      productionstatus: <StatusDisplay status={machine.rawProductieStatus}
+        displaystatus={convertStatusI18n(t, machine.rawProductieStatus)}/>,
       technieker: machine.technieker,
       aantal_onderhoudsbeurten: machine.aantal_onderhoudsbeurten !== 0 ? (
         <Link to={`./${machine.id}/onderhouden`} className='underline'>{machine.aantal_onderhoudsbeurten}</Link>
       ) : machine.aantal_onderhoudsbeurten,
     }));
-  }, [paginatedMachines]);
+  }, [paginatedMachines, t]);
   
   return {
     processedMachines,

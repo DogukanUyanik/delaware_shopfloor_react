@@ -7,6 +7,7 @@ import { pdf } from '@react-pdf/renderer';
 import { saveAs } from 'file-saver';
 import PdfDocument from '../PdfDocument';
 import GenericListHeader from '../../genericComponents/GenericListHeader';
+import { useTranslation } from 'react-i18next';
 
 const fetchBase64Logo = async () => {
   try {
@@ -97,6 +98,8 @@ export default function OnderhoudList({machine = []}) {
     },
   };
 
+  const {t} = useTranslation();
+
   return (
     <div className="flex-col md:flex-row flex justify-between">
       <div className="w-full">
@@ -105,8 +108,8 @@ export default function OnderhoudList({machine = []}) {
           onSearch={handleSearch}
           limit={limit}
           onLimitChange={handleLimitChange}
-          searchPlaceholder={'Zoek naar onderhoud, technieker, reden, ...'}
-          listPageSizeSelectorPlaceholder={'Aantal onderhouden per pagina'}
+          searchPlaceholder={t('maintenancelist.search.placeholder')}
+          listPageSizeSelectorPlaceholder={t('maintenancelist.per-page')}
         />
         
         <OnderhoudenFilter
@@ -121,21 +124,21 @@ export default function OnderhoudList({machine = []}) {
         <GenericTable
           data={paginatedOnderhouden}
           columns={{
-            'Nr.': 'id',
-            'Starttijdstip': 'startdate',
-            'Eindtijdstip': 'enddate',
-            'Naam technieker': 'technieker',
-            'Reden': 'reason',
-            'Opmerkingen': 'comments',
-            'Onderhoudsrapport': 'onderhoudsrapport',
-            'Status': 'status',
+            [t('number')]: 'id',
+            [t('maintenance.starttime')]: 'startdate',
+            [t('maintenance.endttime')]: 'enddate',
+            [t('maintenance.technician.name')]: 'technieker',
+            [t('maintenance.reason')]: 'reason',
+            [t('maintenance.comments')]: 'comments',
+            [t('maintenance.report')]: 'onderhoudsrapport',
+            [t('site-status')]: 'status',
           }}
           actionsConfig= {{
             'onderhoudsrapport': handleGenerateRapport,
           }}
           onSort={handleSort}
           sortConfig={sortConfig}
-          emptyMessage="Er zijn geen onderhouden beschikbaar voor deze machine."
+          emptyMessage={t('no-maintenances-for-machine')}
           dataCyPrefix="onderhoud"
         />        
 

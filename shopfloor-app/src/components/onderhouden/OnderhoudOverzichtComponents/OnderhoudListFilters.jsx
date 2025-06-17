@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 export default function OnderhoudListFilters({
   statusFilter,
   techniekerFilter,
@@ -6,6 +8,7 @@ export default function OnderhoudListFilters({
   onFilterChange,
   onResetFilters,
 }) {
+  const {t} = useTranslation();
   return (
     <div className="mb-6 p-4 rounded-md border border-gray-200">
       <div className="flex flex-wrap items-center">
@@ -14,7 +17,7 @@ export default function OnderhoudListFilters({
           {/* Status filter */}
           <div className="mb-2 md:mb-0">
             <label htmlFor="status-filter" className="block text-sm text-gray-600 mb-1">
-              Status
+              {t('maintenance.status')}
             </label>
             <select
               id="status-filter"
@@ -23,7 +26,7 @@ export default function OnderhoudListFilters({
               className="border border-gray-300 rounded-md px-3 py-2 w-full md:w-auto"
               data-cy="status_filter"
             >
-              <option value="">Alle statussen</option>
+              <option value="">{t('maintenance.all-statuses')}</option>
               {uniqueStatuses.map((status) => (
                 <option key={status} value={status}>
                   {status}
@@ -35,7 +38,7 @@ export default function OnderhoudListFilters({
           {/* Technieker filter */}
           <div className="mb-2 md:mb-0">
             <label htmlFor="technieker-filter" className="block text-sm text-gray-600 mb-1">
-              Technieker
+              {t('maintenance.technician')}
             </label>
             <select
               id="technieker-filter"
@@ -44,7 +47,7 @@ export default function OnderhoudListFilters({
               className="border border-gray-300 rounded-md px-3 py-2 w-full md:w-auto"
               data-cy="onderhoud_technieker_filter"
             >
-              <option value="">Alle techniekers</option>
+              <option value="">{t('maintenance.all-technicians')}</option>
               {uniqueTechniekers.map((technieker) => (
                 <option key={technieker} value={technieker}>
                   {technieker}
@@ -61,7 +64,7 @@ export default function OnderhoudListFilters({
               hover:cursor-pointer transition-all duration-300"
               data-cy="reset_filters"
             >
-              Filters wissen
+              {t('clear-filters')}
             </button>
           </div>
         </div>

@@ -1,6 +1,8 @@
+import { useTranslation } from 'react-i18next';
 import { MdEdit } from 'react-icons/md';
 
 const TableRow = ({ data, columns, onShow, onEdit, onShowGrondplan, cellProps = () => ({}), actionsConfig }) => {
+  const { t } = useTranslation();
   return (
     <tr className="border border-gray-300 hover:bg-gray-50" data-cy={`table-row-${data.id}`}>
       {/* Edit Button */}
@@ -45,7 +47,7 @@ const TableRow = ({ data, columns, onShow, onEdit, onShowGrondplan, cellProps = 
                   data-cy={`button-details-${data.id}`}
                 >
                   <span className="font-bold hover:cursor-pointer hover:underline hover:text-red-700 transition-all">
-                    Details
+                    {t('details')}
                   </span>
                 </div>
               </div>

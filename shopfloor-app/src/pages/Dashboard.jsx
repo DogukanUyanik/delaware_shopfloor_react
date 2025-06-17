@@ -6,6 +6,7 @@ import AsyncData from '../components/AsyncData';
 import useSWRMutation from 'swr/mutation';
 import { useAuth } from '../contexts/auth';
 import { mutate } from 'swr';
+import { useTranslation } from 'react-i18next';
 
 const Dashboard = () => {
   const { user } = useAuth();
@@ -75,12 +76,14 @@ const Dashboard = () => {
 
   const beschikbareKPIs = Array.isArray(kpis.items) ? kpis.items.filter((kpi) => !gekozenKPIids.has(kpi.id)) : [];
 
+  const {t} = useTranslation();
+
   return (
     <div className="p-6">
       <AsyncData loading={loadingkpi} error={errorkpi}>
         {beschikbareKPIs.length > 0 ? (
           <Dropdown
-            label={'+ Voeg een nieuwe KPI toe'}
+            label={t('kpi.add-new')}
             options={beschikbareKPIs}
             onSelect={addKPI}
 

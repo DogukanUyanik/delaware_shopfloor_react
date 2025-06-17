@@ -1,7 +1,10 @@
 import { useState } from 'react';
+import { convertKPITiles } from '../kpiTiles/ConvertKPITileTitle';
+import { useTranslation } from 'react-i18next';
 
 export default function Dropdown({ label, options, onSelect }) {
   const [isOpen, setIsOpen] = useState(false);
+  const {t} = useTranslation();
 
   return (
     <div className="relative inline-block text-left ml-4">
@@ -26,7 +29,7 @@ export default function Dropdown({ label, options, onSelect }) {
                     setIsOpen(false);
                   }}
                 >
-                  {option.onderwerp}
+                  {convertKPITiles(t, option.onderwerp)}
                 </button>
               </li>
             ))}

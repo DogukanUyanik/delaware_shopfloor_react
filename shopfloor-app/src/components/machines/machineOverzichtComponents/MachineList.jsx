@@ -5,6 +5,7 @@ import useMachineData from '../../../hooks/useMachineData';
 import MachineListFilters from './MachineListFilters';
 import GenericTable from '../../genericComponents/GenericTable';
 import GenericListHeader from '../../genericComponents/GenericListHeader';
+import { useTranslation } from 'react-i18next';
 
 export default function MachineList({data}) {
   const navigate = useNavigate();
@@ -101,6 +102,8 @@ export default function MachineList({data}) {
       setCurrentPage(1);
     },
   };
+
+  const {t} = useTranslation();
   
   return (
     <div className="flex-col md:flex-row flex justify-between py-6">
@@ -110,8 +113,8 @@ export default function MachineList({data}) {
           onSearch={handleSearch}
           limit={limit}
           onLimitChange={handleLimitChange}
-          searchPlaceholder="Zoek machines..."
-          listPageSizeSelectorPlaceholder="Aantal machines per pagina"
+          searchPlaceholder={t('machinelist.search.placeholder')}
+          listPageSizeSelectorPlaceholder={t('machineslist-listpagesizeselectorplaceholder')}
         />
 
         <MachineListFilters 
@@ -130,17 +133,17 @@ export default function MachineList({data}) {
         <GenericTable
           data={paginatedMachines}
           columns={{
-            'Nr.': 'id',
-            'Locatie': 'location',
-            'Status': 'machinestatus',
-            'ProductieStatus': 'productionstatus',
-            'Technieker': 'technieker',
-            'Aantal Onderhoudsbeurten': 'aantal_onderhoudsbeurten',
+            [t('number')]: 'id',
+            [t('machine.location')]: 'location',
+            [t('machine.status')]: 'machinestatus',
+            [t('machine.production-status')]: 'productionstatus',
+            [t('machine.technician')]: 'technieker',
+            [t('machine.maintenance-count')]: 'aantal_onderhoudsbeurten',
           }}
           onSort={handleSort}
           onShow={handleShow}
           sortConfig={sortConfig}
-          emptyMessage="Er zijn geen machines beschikbaar."
+          emptyMessage={t('no-machines-available')}
           dataCyPrefix="machine"
         />
 

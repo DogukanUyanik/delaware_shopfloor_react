@@ -8,6 +8,7 @@ import PageHeader from '../../components/genericComponents/PageHeader';
 import SiteInfoForm from '../../components/sites/SiteInfoForm';
 import SuccessMessage from '../../components/genericComponents/SuccesMessage';
 import { useAuth } from '../../contexts/auth';
+import { useTranslation } from 'react-i18next';
 
 export default function AddOrEditSite() {
   const { role } = useAuth();
@@ -83,19 +84,21 @@ export default function AddOrEditSite() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const {t} = useTranslation();
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       if (isNewSite) {
         await createSite(formData);
-        setSuccessMessage('Site succesvol toegevoegd!');
+        setSuccessMessage(t('site.added.success'));
       } else {
         await updateSite(id, formData);
-        setSuccessMessage('Site succesvol bijgewerkt!');
+        setSuccessMessage(t('site.updated.success'));
       }
     } catch (err) {
       console.error(`${isNewSite ? 'Creation' : 'Update'} failed:`, err);
-      setError(`Er is een fout opgetreden bij het ${isNewSite ? 'toevoegen' : 'bijwerken'} van de site.`);
+      setError(`${t('site.error.1.1')} ${isNewSite ? 'toevoegen' : 'bijwerken'} ${t('site.error.1.2')}`);
     }
   };
 
@@ -103,7 +106,7 @@ export default function AddOrEditSite() {
     navigate('/sites');
   };
 
-  const pageTitle = isNewSite ? 'Nieuwe site toevoegen' : `${formData.sitename} wijzigen`;
+  const pageTitle = isNewSite ? t('site.add-new') : t('site-edit', { sitename: formData.sitename });
 
   const isLoading = (!isNewSite && !siteData && !siteError)
     || (!usersData && !usersError) || siteLoading || usersLoading;
@@ -120,7 +123,7 @@ export default function AddOrEditSite() {
         {successMessage && <SuccessMessage message={successMessage} />}
 
         <div className="bg-white p-3 md:p-6 border rounded">
-          <h2 className="text-2xl md:text-3xl font-semibold mb-4 md:mb-6">Informatie</h2>
+          <h2 className="text-2xl md:text-3xl font-semibold mb-4 md:mb-6">{t('information')}</h2>
 
           <form onSubmit={handleSubmit} data-cy="site-form">
             <SiteInfoForm
@@ -135,7 +138,7 @@ export default function AddOrEditSite() {
                 className="w-full bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded"
                 data-cy="submit-button"
               >
-                Opslaan
+                {t('save')}
               </button>
             </div>
           </form>

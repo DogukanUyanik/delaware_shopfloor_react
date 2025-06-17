@@ -16,8 +16,12 @@ import { useAuth } from '../../contexts/auth';
 import Loader from '../Loader';
 import { useNavigate } from 'react-router-dom';
 import { StatusDisplay } from '../../components/genericComponents/StatusDisplay';
+import { useTranslation } from 'react-i18next';
+import { convertStatusI18n } from '../genericComponents/StatusConverterI18n';
+import { convertKPITiles } from './ConvertKPITileTitle';
 
 const Tile = ({ id, title, content, onDelete, graphType, machines, onderhouden }) => {
+  const {t} = useTranslation();
   const { data: kpiWaarden = [], loading, error } = useSWR(
     id ? `kpi/${id}/kpiwaarden` : null,
     getById,
@@ -71,7 +75,7 @@ const Tile = ({ id, title, content, onDelete, graphType, machines, onderhouden }
 
                 return [
                   `Site: ${siteId !== undefined ? siteId : 'N/A'}`,
-                  `Productiegraad: ${formattedValue}`,
+                  `${t('productiongrade')}: ${formattedValue}`,
                 ];
               }}
               labelFormatter={() => ''}
@@ -98,7 +102,7 @@ const Tile = ({ id, title, content, onDelete, graphType, machines, onderhouden }
 
                 return [
                   `Site: ${siteId !== undefined ? siteId : 'N/A'}`,
-                  `Productiegraad: ${formattedValue}`,
+                  `${t('productiongrade')}: ${formattedValue}`,
                 ];
               }}
               labelFormatter={() => ''}
@@ -115,7 +119,7 @@ const Tile = ({ id, title, content, onDelete, graphType, machines, onderhouden }
           <div className="space-y-4">
             <div className="mb-4">
               <label htmlFor="siteSelect" className="block text-gray-700 font-semibold mb-2">
-                Selecteer een site:
+                {t('select.site')}
               </label>
               <select
                 id="siteSelect"
@@ -123,7 +127,7 @@ const Tile = ({ id, title, content, onDelete, graphType, machines, onderhouden }
                 onChange={handleSiteChange}
                 value={selectedSite || ''}
               >
-                <option value="" disabled>-- Selecteer een site --</option>
+                <option value="" disabled>{t('select.site.option')}</option>
 
                 {uniqueSites.map((siteId) => (
                   <option key={siteId} value={siteId}>
@@ -176,7 +180,7 @@ const Tile = ({ id, title, content, onDelete, graphType, machines, onderhouden }
 
       case 'MACHLIST': {
         if (kpiWaarden.length === 0 || machines.length === 0) {
-          return <p className="text-gray-500">Geen data beschikbaar.</p>;
+          return <p className="text-gray-500">{t('no-data')}.</p>;
         }
 
         const machineList = machines.items;
@@ -195,19 +199,19 @@ const Tile = ({ id, title, content, onDelete, graphType, machines, onderhouden }
                     onClick={() => navigate(`/machines/${machine.id}`)}
                   >
                     <h3 className="text-lg font-semibold text-blue-600">
-                      Machine {machine.id}
+                      {t('machine')} {machine.id}
                     </h3>
                     <p className="text-gray-700">
-                      <strong>Code:</strong> {machine.code} <br />
-                      <strong>Locatie:</strong> {machine.location} <br />
-                      <strong>Status:</strong> {machine.machinestatus} <br />
-                      <strong>Product info:</strong> {machine.productinfo} <br />
+                      <strong>{t('machine.code')}:</strong> {machine.code} <br />
+                      <strong>{t('machine.location')}:</strong> {machine.location} <br />
+                      <strong>{t('machine.status')}:</strong> {machine.machinestatus} <br />
+                      <strong>{t('machine.product-info')}:</strong> {machine.productinfo} <br />
                     </p>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-gray-500">Geen relevante machines gevonden.</p>
+              <p className="text-gray-500">{t('no-relevant-machines')}.</p>
             )}
           </div>
         );
@@ -215,7 +219,7 @@ const Tile = ({ id, title, content, onDelete, graphType, machines, onderhouden }
 
       case 'TOP5': {
         if (kpiWaarden.length === 0 || machines.length === 0) {
-          return <p className="text-gray-500">Geen data beschikbaar.</p>;
+          return <p className="text-gray-500">{t('no-data')}.</p>;
         }
 
         const mostRecentKPI = kpiWaarden.items
@@ -242,19 +246,19 @@ const Tile = ({ id, title, content, onDelete, graphType, machines, onderhouden }
                     onClick={() => navigate(`/machines/${machine.id}`)}
                   >
                     <h3 className="text-lg font-semibold text-blue-600">
-                      Machine {machine.id}
+                      {t('machine')} {machine.id}
                     </h3>
                     <p className="text-gray-700">
-                      <strong>Code:</strong> {machine.code} <br />
-                      <strong>Locatie:</strong> {machine.locatie} <br />
-                      <strong>Status:</strong> {machine.machinestatus} <br />
-                      <strong>Product:</strong> {machine.productinfo} <br />
+                      <strong>{t('machine.code')}:</strong> {machine.code} <br />
+                      <strong>{t('machine.location')}:</strong> {machine.locatie} <br />
+                      <strong>{t('machine.status')}:</strong> {machine.machinestatus} <br />
+                      <strong>{t('machine.product-info')}:</strong> {machine.productinfo} <br />
                     </p>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-gray-500">Geen relevante machines gevonden.</p>
+              <p className="text-gray-500">{t('no-relevant-machines')}.</p>
             )}
           </div>
         );
@@ -262,7 +266,7 @@ const Tile = ({ id, title, content, onDelete, graphType, machines, onderhouden }
 
       case 'TOP5OND': {
         if (kpiWaarden.length === 0 || onderhouden.length === 0) {
-          return <p className="text-gray-500">Geen data beschikbaar.</p>;
+          return <p className="text-gray-500">{t('no-data')}.</p>;
         }
 
         const onderhoudList = onderhouden.items;
@@ -281,20 +285,24 @@ const Tile = ({ id, title, content, onDelete, graphType, machines, onderhouden }
                     onClick={() => navigate(`/machines/${onderhoud.machine_id}/onderhouden`)}
                   >
                     <h3 className="text-lg font-semibold text-blue-600">
-                      Onderhoud {onderhoud.id}
+                      {t('maintenance')} {onderhoud.id}
                     </h3>
                     <p className="text-gray-700">
-                      <strong>Starttijd:</strong> {new Date(onderhoud.startdate).toLocaleDateString()} <br />
-                      <strong>Eindtijd:</strong> {new Date(onderhoud.enddate).toLocaleDateString()} <br />
-                      <strong>Status:</strong> <StatusDisplay status={onderhoud.status} /> <br />
-                      <strong>Reden:</strong> {onderhoud.reason} <br />
-                      <strong>Opmerkingen:</strong> {onderhoud.comments} <br />
+                      <strong>{t('maintenance.starttime')}:</strong>
+                      {new Date(onderhoud.startdate).toLocaleDateString()} <br />
+                      <strong>{t('maintenance.endttime')}:</strong>
+                      {new Date(onderhoud.enddate).toLocaleDateString()} <br />
+                      <strong>{t('maintenance.status')}:</strong> <StatusDisplay status={onderhoud.status}
+                        displaystatus={convertStatusI18n(onderhoud.status)}
+                      /> <br />
+                      <strong>{t('maintenance.reason')}:</strong> {onderhoud.reason} <br />
+                      <strong>{t('maintenance.comments')}:</strong> {onderhoud.comments} <br />
                     </p>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-gray-500">Geen onderhouden gevonden.</p>
+              <p className="text-gray-500">{t('no-maintenances-found')}.</p>
             )
             }
           </div >
@@ -327,27 +335,29 @@ const Tile = ({ id, title, content, onDelete, graphType, machines, onderhouden }
                     }}
                   >
                     <h3 className="text-lg font-semibold text-blue-600">
-                      Onderhoud {onderhoud.id}
+                      {t('maintenance')} {onderhoud.id}
                     </h3>
                     <p className="text-gray-700">
-                      <strong>Starttijd:</strong> {new Date(onderhoud.startdate).toLocaleDateString()} <br />
-                      <strong>Eindtijd:</strong> {new Date(onderhoud.enddate).toLocaleDateString()} <br />
-                      <strong>Status:</strong> {onderhoud.status} <br />
-                      <strong>Reden:</strong> {onderhoud.reason} <br />
-                      <strong>Opmerkingen:</strong> {onderhoud.comments} <br />
+                      <strong>{t('maintenance.starttime')}:</strong> 
+                      {new Date(onderhoud.startdate).toLocaleDateString()} <br />
+                      <strong>{t('maintenance.endttime')}:</strong>
+                      {new Date(onderhoud.enddate).toLocaleDateString()} <br />
+                      <strong>{t('maintenance.status')}:</strong> {onderhoud.status} <br />
+                      <strong>{t('maintenance.reason')}:</strong> {onderhoud.reason} <br />
+                      <strong>{t('maintenance.comments')}:</strong> {onderhoud.comments} <br />
                     </p>
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-gray-500">Geen onderhouden gevonden.</p>
+              <p className="text-gray-500">{t('no-maintenances-found')}.</p>
             )}
           </div>
         );
       }
 
       default:
-        return <p className="text-gray-500">Geen grafiek beschikbaar.</p>;
+        return <p className="text-gray-500">{t('graph-not-available')}.</p>;
     }
   };
 
@@ -356,7 +366,7 @@ const Tile = ({ id, title, content, onDelete, graphType, machines, onderhouden }
       className={'bg-white shadow-lg rounded-lg p-6 m-4 flex flex-col w-full'}
     >
       <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-semibold">{title}</h2>
+        <h2 className="text-xl font-semibold">{convertKPITiles(t, title)}</h2>
         <button
           className="text-red-500 hover:text-red-700 p-2 rounded-full focus:outline-none"
           onClick={handleDelete}

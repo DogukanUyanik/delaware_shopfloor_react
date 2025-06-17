@@ -6,6 +6,7 @@ import useMachineData from '../../../hooks/useSiteMachineData';
 import GenericTable from '../../genericComponents/GenericTable';
 import GenericListHeader from '../../genericComponents/GenericListHeader';
 import { useAuth } from '../../../contexts/auth';
+import { useTranslation } from 'react-i18next';
 
 export default function MachineList({machinesData}) {
   const { role, user } = useAuth();
@@ -105,8 +106,10 @@ export default function MachineList({machinesData}) {
     },
   };
   
-  const filteredPaginatedMachines = user.role === 'TECHNIEKER' ?
+  const filteredPaginatedMachines = user?.role === 'TECHNIEKER' ?
     paginatedMachines?.filter((m) => m.technieker === `${user.lastname} ${user.firstname}`) : paginatedMachines;
+
+  const {t} = useTranslation();
 
   return (
     <div className="flex-col md:flex-row flex justify-between py-6">
@@ -116,8 +119,8 @@ export default function MachineList({machinesData}) {
           onSearch={handleSearch}
           limit={limit}
           onLimitChange={handleLimitChange}
-          searchPlaceholder="Zoek op locatie, status, productiestatus, ..."
-          listPageSizeSelectorPlaceholder={'Aantal machines per pagina'}
+          searchPlaceholder={t('machineslist-searchplaceholder')}
+          listPageSizeSelectorPlaceholder={t('machineslist-listpagesizeselectorplaceholder')}
         />
 
         <MachineListFilters 
@@ -136,17 +139,17 @@ export default function MachineList({machinesData}) {
         <GenericTable
           data={filteredPaginatedMachines}
           columns={{
-            'Nr.': 'id',
-            'Locatie': 'location',
-            'Status': 'machinestatus',
-            'ProductieStatus': 'productionstatus',
-            'Technieker': 'technieker',
+            [t('number')]: 'id',
+            [t('machine.location')]: 'location',
+            [t('machine.status')]: 'machinestatus',
+            [t('machine.production-status')]: 'productionstatus',
+            [t('machine.technician')]: 'technieker',
           }}
           onSort={handleSort}
           onShow={handleShow}
           onEdit={role === 'VERANTWOORDELIJKE' ? handleEditMachine : undefined}
           sortConfig={sortConfig}
-          emptyMessage="Er zijn geen machines beschikbaar."
+          emptyMessage={t('no-machines-available')}
           dataCyPrefix="machine"
         />
         

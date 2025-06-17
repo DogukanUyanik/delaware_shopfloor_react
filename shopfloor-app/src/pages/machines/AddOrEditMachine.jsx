@@ -6,8 +6,10 @@ import PageHeader from '../../components/genericComponents/PageHeader';
 import SuccessMessage from '../../components/genericComponents/SuccesMessage';
 import { getAll, getById, updateMachine, createMachine } from '../../api';
 import { useAuth } from '../../contexts/auth';
+import { useTranslation } from 'react-i18next';
 
 export default function AddOrEditMachine() {
+  const {t} = useTranslation();
   const { role } = useAuth();
   const navigate = useNavigate();
   useEffect(() => {
@@ -97,15 +99,15 @@ export default function AddOrEditMachine() {
 
       if (isNewMachine) {
         await createMachine(machineUpdateData);
-        setSuccessMessage('Machine succesvol toegevoegd!');
+        setSuccessMessage(t('machine.success.added'));
       } else {
         await updateMachine(machineId, machineUpdateData);
-        setSuccessMessage('Machine succesvol bijgewerkt!');
+        setSuccessMessage(t('machine.success.updated'));
       }
 
     } catch (err) {
       console.error(`${isNewMachine ? 'Creation' : 'Update'} failed:`, err);
-      setError(`Er is een fout opgetreden bij het ${isNewMachine ? 'toevoegen' : 'bijwerken'} van de machine.`);
+      setError(`${t('machine.error.1.1')} ${isNewMachine ? 'toevoegen' : 'bijwerken'} ${t('machine.error.1.2')}`);
     }
   };
 
@@ -113,7 +115,7 @@ export default function AddOrEditMachine() {
     navigate(-1);
   };
 
-  const pageTitle = isNewMachine ? 'Nieuwe machine toevoegen' : `Machine "${formData.code}" wijzigen`;
+  const pageTitle = isNewMachine ? t('machine.add-new') : t('machine-edit', { code: formData.code });
 
   return (
     <AsyncData loading={isLoading} error={fetchError}>
@@ -123,11 +125,11 @@ export default function AddOrEditMachine() {
         {successMessage && <SuccessMessage message={successMessage} />}
 
         <div className="bg-white p-3 md:p-6 border rounded">
-          <h2 className="text-2xl md:text-3xl font-semibold mb-4 md:mb-6">Machine Informatie</h2>
+          <h2 className="text-2xl md:text-3xl font-semibold mb-4 md:mb-6">{t('machine-info')}</h2>
 
           <form onSubmit={handleSubmit} data-cy="machine-form">
             <div className="mb-4">
-              <label htmlFor="code" className="block text-sm font-medium text-gray-700">Machine Code</label>
+              <label htmlFor="code" className="block text-sm font-medium text-gray-700">{t('machine-code')}</label>
               <input
                 type="text"
                 name="code"
@@ -139,7 +141,9 @@ export default function AddOrEditMachine() {
             </div>
 
             <div className="mb-4">
-              <label htmlFor="locatie" className="block text-sm font-medium text-gray-700">Locatie</label>
+              <label htmlFor="locatie" className="block text-sm font-medium text-gray-700">
+                {t('machine.location')}
+              </label>
               <input
                 type="text"
                 name="locatie"
@@ -151,7 +155,7 @@ export default function AddOrEditMachine() {
             </div>
 
             <div className="mb-4">
-              <label htmlFor="site_id" className="block text-sm font-medium text-gray-700">Site</label>
+              <label htmlFor="site_id" className="block text-sm font-medium text-gray-700">{t('site')}</label>
               <select
                 name="site_id"
                 value={formData.site_id}
@@ -159,7 +163,7 @@ export default function AddOrEditMachine() {
                 className="mt-1 p-2 border rounded w-full"
                 required
               >
-                <option value="">Selecteer een site</option>
+                <option value="">{t('select.site-no-semicolon')}</option>
                 {sites.map((site) => (
                   <option key={site.id} value={site.id}>
                     {site.naam}
@@ -169,7 +173,9 @@ export default function AddOrEditMachine() {
             </div>
 
             <div className="mb-4">
-              <label htmlFor="technieker_id" className="block text-sm font-medium text-gray-700">Technieker</label>
+              <label htmlFor="technieker_id" className="block text-sm font-medium text-gray-700">
+                {t('machine.technician')}
+              </label>
               <select
                 name="technieker_id"
                 value={formData.technician_id}
@@ -177,7 +183,7 @@ export default function AddOrEditMachine() {
                 className="mt-1 p-2 border rounded w-full"
                 required
               >
-                <option value="">Selecteer een technieker</option>
+                <option value="">{t('machine-select-technician')}</option>
                 {techniekers.map((tech) => (
                   <option key={tech.id} value={tech.id}>
                     {tech.lastname} {tech.firstname}
@@ -187,7 +193,9 @@ export default function AddOrEditMachine() {
             </div>
 
             <div className="mb-4">
-              <label htmlFor="product_naam" className="block text-sm font-medium text-gray-700">Product Naam</label>
+              <label htmlFor="product_naam" className="block text-sm font-medium text-gray-700">
+                {t('machine-product-name')}
+              </label>
               <input
                 type="text"
                 name="product_naam"
@@ -200,7 +208,7 @@ export default function AddOrEditMachine() {
 
             <div className="mb-4">
               <label htmlFor="product_informatie" className="block text-sm font-medium text-gray-700">
-                Product Informatie
+                {t('machine-product-info')}
               </label>
               <textarea
                 name="product_informatie"
@@ -213,7 +221,7 @@ export default function AddOrEditMachine() {
 
             <div className="mb-4">
               <label htmlFor="limiet_voor_onderhoud" className="block text-sm font-medium text-gray-700">
-                Aantal producten te produceren voor onderhoud
+                {t('machine-amount-products-before-maintenance')}
               </label>
               <input
                 type="number"
@@ -231,7 +239,7 @@ export default function AddOrEditMachine() {
                 className="w-full bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded"
                 data-cy="submit-button"
               >
-                Opslaan
+                {t('save')}
               </button>
             </div>
           </form>

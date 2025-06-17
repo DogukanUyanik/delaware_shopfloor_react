@@ -1,6 +1,6 @@
 import { convertStatus } from './StatusConverter';
 
-export const StatusDisplay = ({ status }) => {
+export const StatusDisplay = ({ status, displaystatus }) => {
   const statusInfo = convertStatus(status);
   return (
     <span 
@@ -8,7 +8,7 @@ export const StatusDisplay = ({ status }) => {
         color: statusInfo.color, 
       }}
     >
-      {statusInfo.text}
+      {displaystatus}
     </span>
   );
 };

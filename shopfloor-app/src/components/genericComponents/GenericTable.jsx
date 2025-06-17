@@ -11,7 +11,7 @@ const GenericTable = ({
   dataCyPrefix = 'item',
   actionsConfig = {},
 }) => {
-  if (!data || data.length === 0) {
+  if (!data || data.length ===  0) {
     return (
       <div className="flex justify-center items-center h-32" data-cy={`no-${dataCyPrefix}-message`}>
         <h2 className="text-lg font-semibold text-gray-700">{emptyMessage}</h2>

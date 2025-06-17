@@ -1,6 +1,8 @@
+import { useTranslation } from 'react-i18next';
 import Tile from './Tile';
 
 const TileList = ({ tiles, onDelete, machines, onderhouden }) => {
+  const {t} = useTranslation();
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {tiles.length > 0 ? (
@@ -11,7 +13,7 @@ const TileList = ({ tiles, onDelete, machines, onderhouden }) => {
         ))
       ) : (
         <div className="col-span-full text-center text-gray-500 text-lg font-semibold p-4">
-          Je hebt nog geen KPI&apos;s aan je dashboard toegevoegd.
+          {t('no-kpi-added')}
         </div>
       )}
     </div>

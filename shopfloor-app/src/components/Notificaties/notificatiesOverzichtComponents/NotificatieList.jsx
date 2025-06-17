@@ -1,6 +1,10 @@
+import { useTranslation } from 'react-i18next';
 import NotificatieBlock from './NotificatieBlock';
 
 export default function NotificatieList({notificaties}){
+
+  const {t} = useTranslation();
+
   if(!notificaties){
     return (
       <div className="grid justify-center">Geen notificaties gevonden!</div>
@@ -21,9 +25,9 @@ export default function NotificatieList({notificaties}){
   const gelezenNotificaties = notificaties.items.filter((notificatie) => notificatie.isread);
   return (
     <div className="w-full">
-      <NotificatieBlock notificaties={nieuweNotificaties} type="Nieuwe"/>
-      <NotificatieBlock notificaties={overigeOngelezenNotificaties} type="Ongelezen"/>
-      <NotificatieBlock notificaties={gelezenNotificaties} type="Gelezen"/>
+      <NotificatieBlock notificaties={nieuweNotificaties} type={t('new')}/>
+      <NotificatieBlock notificaties={overigeOngelezenNotificaties} type={t('unread')}/>
+      <NotificatieBlock notificaties={gelezenNotificaties} type={t('read')}/>
     </div>
   );
 }
