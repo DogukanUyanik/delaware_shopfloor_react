@@ -2,6 +2,8 @@ import { useEffect, useMemo } from 'react';
 import { StatusDisplay } from '../components/genericComponents/StatusDisplay';
 import { convertStatus } from '../components/genericComponents/StatusConverter';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { convertStatusI18n } from '../components/genericComponents/StatusConverterI18n';
 
 export default function useOnderhoudData({
   rawData,
@@ -73,16 +75,20 @@ export default function useOnderhoudData({
     return paginateOnderhouden(sortedOnderhouden, currentPage, limit);
   }, [sortedOnderhouden, currentPage, limit]);
 
+  const {t} = useTranslation();
+
   // Format final data with UI components
   const formattedPaginatedOnderhouden = useMemo(() => {
     return paginatedOnderhouden.map((onderhoud) => ({
       ...onderhoud,
-      status: <StatusDisplay status={onderhoud.rawStatus} />,
+      status: <StatusDisplay status={onderhoud.rawStatus}
+        displaystatus={convertStatusI18n(t, onderhoud.rawStatus)}
+      />,
       onderhoudsrapport: 
         <span className='bg-red-500 p-2 rounded text-white 
-        hover:bg-red-700 hover:cursor-pointer'>Genereer rapport</span>,
+        hover:bg-red-700 hover:cursor-pointer'>{t('generate-report')}</span>,
     }));
-  }, [paginatedOnderhouden]);
+  }, [paginatedOnderhouden, t]);
 
   return {
     processedOnderhouden,

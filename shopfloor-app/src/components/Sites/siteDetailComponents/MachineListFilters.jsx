@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 const MachineListFilters = ({
   locatieFilter,
   statusFilter,
@@ -10,6 +12,7 @@ const MachineListFilters = ({
   onFilterChange,
   onResetFilters,
 }) => {
+  const {t} = useTranslation();
   return (
     <div className="mb-6 p-4 rounded-md border border-gray-200">
       <div className="flex flex-wrap items-center">
@@ -18,7 +21,7 @@ const MachineListFilters = ({
           {/* Locatie filter */}
           <div className="mb-2 md:mb-0">
             <label htmlFor="locatie-filter" className="block text-sm text-gray-600 mb-1">
-              Locatie
+              {t('machine.location')}
             </label>
             <select
               id="locatie-filter"
@@ -27,7 +30,7 @@ const MachineListFilters = ({
               className="border border-gray-300 rounded-md px-3 py-2 w-full md:w-auto"
               data-cy="locatie_filter"
             >
-              <option value="">Alle locaties</option>
+              <option value="">{t('machine.all-locations')}</option>
               {uniqueLocaties.map((location) => (
                 <option key={location} value={location}>
                   {location}
@@ -39,7 +42,7 @@ const MachineListFilters = ({
           {/* Status filter */}
           <div className="mb-2 md:mb-0">
             <label htmlFor="status-filter" className="block text-sm text-gray-600 mb-1">
-              Status
+              {t('maintenance.status')}
             </label>
             <select
               id="status-filter"
@@ -48,7 +51,7 @@ const MachineListFilters = ({
               className="border border-gray-300 rounded-md px-3 py-2 w-full md:w-auto"
               data-cy="status_filter"
             >
-              <option value="">Alle statussen</option>
+              <option value="">{t('machine.all-statuses')}</option>
               {uniqueStatuses.map((status) => (
                 <option key={status} value={status}>
                   {status}
@@ -60,7 +63,7 @@ const MachineListFilters = ({
           {/* Productie Status filter */}
           <div className="mb-2 md:mb-0">
             <label htmlFor="productie-status-filter" className="block text-sm text-gray-600 mb-1">
-              Productie Status
+              {t('machine.production-status')}
             </label>
             <select
               id="productie-status-filter"
@@ -69,7 +72,7 @@ const MachineListFilters = ({
               className="border border-gray-300 rounded-md px-3 py-2 w-full md:w-auto"
               data-cy="productie_status_filter"
             >
-              <option value="">Alle productie statussen</option>
+              <option value="">{t('machine-all-production-statuses')}</option>
               {uniqueProductieStatuses.map((status) => (
                 <option key={status} value={status}>
                   {status}
@@ -81,7 +84,7 @@ const MachineListFilters = ({
           {/* Technieker filter */}
           <div className="mb-2 md:mb-0">
             <label htmlFor="technieker-filter" className="block text-sm text-gray-600 mb-1">
-              Technieker
+              {t('maintenance.technician')}
             </label>
             <select
               id="technieker-filter"
@@ -90,7 +93,7 @@ const MachineListFilters = ({
               className="border border-gray-300 rounded-md px-3 py-2 w-full md:w-auto"
               data-cy="technieker_filter"
             >
-              <option value="">Alle techniekers</option>
+              <option value="">{t('maintenance.all-technicians')}</option>
               {uniqueTechniekers.map((technieker) => (
                 <option key={technieker} value={technieker}>
                   {technieker}
@@ -107,7 +110,7 @@ const MachineListFilters = ({
                 hover:cursor-pointer transition-all duration-300"
               data-cy="reset_filters"
             >
-              Filters wissen
+              {t('clear-filters')}
             </button>
           </div>
         </div>

@@ -7,9 +7,12 @@ import PageHeader from '../../components/genericComponents/PageHeader';
 import { useNavigate } from 'react-router-dom';
 import Information from '../../components/Information';
 import { IoInformationCircleOutline } from 'react-icons/io5';
+import { useTranslation } from 'react-i18next';
 
 export default function OnderhoudenMachineOverzicht () {
   const navigate = useNavigate();
+
+  const {t} = useTranslation();
 
   const {id} = useParams();
   const {
@@ -24,11 +27,10 @@ export default function OnderhoudenMachineOverzicht () {
 
   return (
     <>
-      <PageHeader title={`Onderhoudshistoriek | ${machine?.code}`} onBackClick={handleBackClick}/>
+      <PageHeader title={`${t('maintenance-history')} | ${machine?.code}`} onBackClick={handleBackClick}/>
 
       <Information 
-        info="Hieronder vindt u een overzicht van de onderhouden van deze machine.
-          U kunt een rapport genereren door op de knop 'Genereer rapport' te klikken."
+        info={t('maintenances-machine-overview-infobox')}
         icon={IoInformationCircleOutline}
       />
      

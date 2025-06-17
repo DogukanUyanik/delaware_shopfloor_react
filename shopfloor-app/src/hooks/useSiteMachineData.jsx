@@ -1,6 +1,8 @@
 import { useState, useEffect, useMemo } from 'react';
 import { StatusDisplay } from '../components/genericComponents/StatusDisplay';
 import { convertStatus } from '../components/genericComponents/StatusConverter';
+import { convertStatusI18n } from '../components/genericComponents/StatusConverterI18n';
+import { useTranslation } from 'react-i18next';
 
 export default function useMachineData({
   rawData,
@@ -92,17 +94,23 @@ export default function useMachineData({
   const paginatedMachines = useMemo(() => {
     return paginateMachines(sortedMachines, currentPage, limit);
   }, [sortedMachines, currentPage, limit]);
+
+  const {t} = useTranslation();
   
   // Format machines for display
   const formattedPaginatedMachines = useMemo(() => {
     return paginatedMachines.map((machine) => ({
       id: machine.id,
       location: machine.location,
-      machinestatus: <StatusDisplay status={machine.rawStatus} />,
-      productionstatus: <StatusDisplay status={machine.rawProductieStatus} />,
+      machinestatus: <StatusDisplay status={machine.rawStatus} 
+        displaystatus={convertStatusI18n(t, machine.rawStatus)}
+      />,
+      productionstatus: <StatusDisplay status={machine.rawProductieStatus}
+        displaystatus={convertStatusI18n(t, machine.rawProductieStatus)}
+      />,
       technieker: machine.technieker,
     }));
-  }, [paginatedMachines]);
+  }, [paginatedMachines, t]);
   
   return {
     processedMachines,

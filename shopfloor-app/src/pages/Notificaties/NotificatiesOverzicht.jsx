@@ -4,9 +4,11 @@ import useSWR from 'swr';
 import NotificatieList from '../../components/Notificaties/notificatiesOverzichtComponents/NotificatieList';
 import PageHeader from '../../components/genericComponents/PageHeader';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 const NotificatiesOverzicht = () => {
   const navigate = useNavigate();
+  const {t} = useTranslation();
   
   const {
     data: notificaties,
@@ -20,7 +22,7 @@ const NotificatiesOverzicht = () => {
 
   return (
     <>
-      <PageHeader title="Notificaties" onBackClick={handleBackClick}/>
+      <PageHeader title={t('notifications')} onBackClick={handleBackClick}/>
     
       <AsyncData loading={loading} error={error}>
         <NotificatieList notificaties={notificaties} />

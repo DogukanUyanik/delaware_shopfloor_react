@@ -5,6 +5,8 @@ import { getAll } from '../api/index';
 import NotificatieNavbar from './Notificaties/NotificatiesNavbar';
 import useSWR from 'swr';
 import { useAuth } from '../contexts/auth';
+import { useTranslation } from 'react-i18next';
+import { CiSettings } from 'react-icons/ci';
 
 const Navbar = () => {
   const location = useLocation();
@@ -38,6 +40,19 @@ const Navbar = () => {
     setIsMenuOpen(!isMenuOpen);
   };
 
+  const {t} = useTranslation();
+
+  const convertFunctie = (t, functie) => {
+    let convertedFunctie = functie;
+    switch(functie){
+      case 'Manager': convertedFunctie = t('roles.manager'); break;
+      case 'Administrator': convertedFunctie = t('roles.administrator'); break;
+      case 'Verantwoordelijke': convertedFunctie = t('roles.responsible'); break;
+      case 'Technieker': convertedFunctie = t('roles.technician'); break;
+    }
+    return convertedFunctie;
+  };
+
   return (
     <>
       <nav className="fixed top-0 left-0 w-full bg-gray-100 shadow-md 
@@ -67,7 +82,7 @@ const Navbar = () => {
           <div className="flex items-center gap-6 mr-5">
             <div className="text-right">
               <p className="text-black font-semibold">{volledigeNaam}</p>
-              <p className="text-red-500 text-sm">{functie}</p>
+              <p className="text-red-500 text-sm">{convertFunctie(t, functie)}</p>
             </div>
 
             <button
@@ -92,13 +107,24 @@ const Navbar = () => {
                 {item.name}
               </Link>
             ))}
-
             <Link
               to="/notificaties"
               className="text-black hover:text-gray-600 font-semibold"
             >
-              Notificaties
+              {t('notifications')}
             </Link>
+            <button
+              onClick={uitloggen}
+              className="p-5 py-2 bg-red-500 text-white w-fit
+            font-semibold rounded-lg hover:bg-red-600 transition duration-300 cursor-pointer"
+            >
+              {t('logout')}
+            </button>
+            <div>
+              <Link to='/preferences'>
+                <CiSettings size={48} />
+              </Link>
+            </div>
           </div>
         )}
 
@@ -109,13 +135,20 @@ const Navbar = () => {
         </div>
 
         <div className="hidden md:block">
-          <button
-            onClick={uitloggen}
-            className="ml-4 px-4 py-2 bg-red-500 text-white 
+          <div className='flex items-center gap-2'>
+            <button
+              onClick={uitloggen}
+              className="py-2 bg-red-500 text-white w-full whitespace-nowrap p-5
             font-semibold rounded-lg hover:bg-red-600 transition duration-300 cursor-pointer"
-          >
-            Uitloggen
-          </button>
+            >
+              {t('logout')}
+            </button>
+            <div>
+              <Link to='/preferences'>
+                <CiSettings size={38} />
+              </Link>
+            </div>
+          </div>
         </div>
       </nav>
 

@@ -1,6 +1,8 @@
 import { useState, useEffect, useMemo } from 'react';
 import { StatusDisplay } from '../components/genericComponents/StatusDisplay';
 import { convertStatus } from '../components/genericComponents/StatusConverter';
+import { convertStatusI18n } from '../components/genericComponents/StatusConverterI18n';
+import { useTranslation } from 'react-i18next';
 
 export default function useSiteData({
   rawData,
@@ -82,16 +84,20 @@ export default function useSiteData({
   const paginatedSites = useMemo(() => {
     return paginateSites(sortedSites, currentPage, limit);
   }, [sortedSites, currentPage, limit]);
+
+  const {t} = useTranslation();
   
   const formattedPaginatedSites = useMemo(() => {
     return paginatedSites.map((site) => ({
       id: site.id,
       sitename: site.sitename,
-      status: <StatusDisplay status={site.rawStatus} />,
+      status: <StatusDisplay status={site.rawStatus} 
+        displaystatus={convertStatusI18n(t, site.rawStatus)}
+      />,
       verantwoordelijke: site.verantwoordelijke,
       aantal_machines: site.aantal_machines,
     }));
-  }, [paginatedSites]);
+  }, [paginatedSites, t]);
   
   return {
     processedSites,

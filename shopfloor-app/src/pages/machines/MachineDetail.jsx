@@ -10,6 +10,8 @@ import { save } from '../../api/index';
 import PageHeader from '../../components/genericComponents/PageHeader';
 import {StatusDisplay} from '../../components/genericComponents/StatusDisplay';
 import { useAuth } from '../../contexts/auth';
+import { useTranslation } from 'react-i18next';
+import { convertStatusI18n } from '../../components/genericComponents/StatusConverterI18n';
 
 const MachineDetail = () => {
   const { role } = useAuth();
@@ -78,26 +80,29 @@ const MachineDetail = () => {
     // notifications also get updated
     mutate('notificaties');
   };
+  const {t} = useTranslation();
 
   const productionData = [
     {
-      label: 'Productie Status',
-      value: <StatusDisplay status={machine.productionstatus} />,
+      label: t('machine.production-status'),
+      value: <StatusDisplay status={machine.productionstatus}
+        displaystatus={convertStatusI18n(t, machine.productionstatus)}
+      />,
     },
     {
-      label: 'Productiegraad',
+      label: t('productiongrade'),
       value: calculateProductiegraad(),
     },
     {
-      label: 'Aantal goede producten',
+      label: t('machine.good-products'),
       value: machine.aantal_goede_producten || 0,
     },
     {
-      label: 'Aantal slechte producten',
+      label: t('machine.bad-products'),
       value: machine.aantal_slechte_producten || 0,
     },
     {
-      label: 'Onderhoud nodig na',
+      label: t('maintenance-needed-after'),
       value: `${machine.limiet_voor_onderhoud} producten`,
     },
   ];
@@ -108,7 +113,7 @@ const MachineDetail = () => {
         <PageHeader title={`Machine | ${machine.code}`} onBackClick={handleOnClickBack} />
 
         <Information 
-          info={'Hieronder vindt u alle informatie over de machine met code: ' + machine.code}
+          info={t('machine-detail-infobox') + machine.code}
           icon={IoInformationCircleOutline}
         />
 
@@ -122,25 +127,25 @@ const MachineDetail = () => {
               {/* Site data grid */}
               <div className="col-span-1 sm:col-span-2 lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col">
-                  <span className="text-lg font-medium mb-1">Naam site</span>
+                  <span className="text-lg font-medium mb-1">{t('site-name')}</span>
                   <span className="text-lg bg-gray-200 pl-5 pr-3 py-1 rounded">
                     {machine.site?.sitename}
                   </span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-lg font-medium mb-1">Verantwoordelijke site</span>
+                  <span className="text-lg font-medium mb-1">{t('site-responsible')}</span>
                   <span className="text-lg bg-gray-200 pl-5 pr-3 py-1 rounded">
                     {`${machine.site?.verantwoordelijke?.lastname} ${machine.site?.verantwoordelijke?.firstname}`}
                   </span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-lg font-medium mb-1">Locatie</span>
+                  <span className="text-lg font-medium mb-1">{t('machine.location')}</span>
                   <span className="text-lg bg-gray-200 pl-5 pr-3 py-1 rounded">
                     {machine.location}
                   </span>
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-lg font-medium mb-1">Technieker</span>
+                  <span className="text-lg font-medium mb-1">{t('machine.technician')}</span>
                   <span className="text-lg bg-gray-200 pl-5 pr-3 py-1 rounded">
                     {`${machine.technieker?.lastname} ${machine.technieker?.firstname}`}
                   </span>
@@ -163,7 +168,7 @@ const MachineDetail = () => {
               <div className="col-span-1 sm:col-span-2 lg:col-span-4 sm:grid-cols-2 gap-4">
                 {/* Onderhoudstabel */}
                 <div className="flex flex-col">
-                  <span className="text-lg font-medium mb-1">Onderhoud</span>
+                  <span className="text-lg font-medium mb-1">{t('maintenance')}</span>
                   <button 
                     onClick={() => navigate('./onderhouden')}
                     className={`text-lg pl-5 pr-3 py-1 rounded text-left transition-colors ${
@@ -173,18 +178,18 @@ const MachineDetail = () => {
                     }`}
                     disabled={machine?.onderhouden?.length === 0}
                   >
-                    {machine?.onderhouden?.length === 0 ? 'Geen onderhoud gehad' : 'Bekijk onderhouds historiek'}
+                    {machine?.onderhouden?.length === 0 ? t('no-maintenance-received') : t('see-maintenance-history')}
                   </button>
                 </div>
               </div>
 
               {/* Product informatie */}
               <div className="flex flex-col col-span-1 sm:col-span-2 lg:col-span-4">
-                <span className="text-lg font-medium mb-1">Product naam</span>
+                <span className="text-lg font-medium mb-1">{t('machine-product-name')}</span>
                 <span className="text-lg bg-gray-200 pl-5 pr-3 py-1 rounded mb-4">
                   {machine.product_naam}
                 </span>
-                <span className="text-lg font-medium mb-1">Product informatie</span>
+                <span className="text-lg font-medium mb-1">{t('machine-product-information')}</span>
                 <span className="text-lg bg-gray-200 pl-5 pr-3 py-2 min-h-19 rounded overflow-y-auto">
                   {machine.productinfo}
                 </span>
@@ -194,7 +199,7 @@ const MachineDetail = () => {
 
           {/* Machine Status */}
           <div className="border p-4 rounded-lg mt-4 lg:col-span-2">
-            <h2 className="text-2xl md:text-3xl font-semibold mb-6">Productie informatie</h2>
+            <h2 className="text-2xl md:text-3xl font-semibold mb-6">{t('machine-product-information')}</h2>
 
             <div className="space-y-4 mb-8">
               {productionData.map((item, index) => {
@@ -208,7 +213,7 @@ const MachineDetail = () => {
                         </span>
                       </div>
                       <div className="flex flex-col">
-                        <span className="text-lg font-medium mb-1">Productiegraad</span>
+                        <span className="text-lg font-medium mb-1">{t('productiongrade')}</span>
                         <span className="text-lg bg-gray-200 pl-5 pr-3 py-1 rounded">
                           {calculateProductiegraad()}
                         </span>
@@ -242,13 +247,13 @@ const MachineDetail = () => {
                 border border-black rounded flex justify-center items-center hover:cursor-pointer`}
               >
                 {isMutating 
-                  ? 'Even geduld...' 
+                  ? t('please-wait')
                   : machine.machinestatus === 'DRAAIT' 
-                    ? 'STOP' 
-                    : 'START'}
+                    ? t('machine-stop').toLocaleUpperCase()
+                    : t('machine-start').toLocaleUpperCase()}
               </button>
               <span className="block mt-1 text-sm md:text-base text-center md:text-left font-bold">
-                Verantwoordelijke wordt verwittigd
+                {t('person-responsible-notified')}
               </span>
             </div>
             }

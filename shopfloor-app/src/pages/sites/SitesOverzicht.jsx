@@ -9,6 +9,7 @@ import AsyncData from '../../components/AsyncData';
 import useSWR from 'swr';
 import { getAll } from '../../api/index';
 import { useAuth } from '../../contexts/auth';
+import { useTranslation } from 'react-i18next';
 
 const SitesOverzicht = () => {
   const { role } = useAuth();
@@ -23,6 +24,8 @@ const SitesOverzicht = () => {
     isLoading,
     error,
   } = useSWR('sites', getAll);
+
+  const {t} = useTranslation();
   
   return (
     <>
@@ -37,8 +40,7 @@ const SitesOverzicht = () => {
 
       {/* Informatie over de sites */}
       <Information 
-        info="Hieronder vindt u een overzicht van alle sites. 
-        Klik op een site om de details van de site te bekijken!"
+        info={t('site-overview-infobox')}
         icon={IoInformationCircleOutline}
       />
       

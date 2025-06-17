@@ -17,6 +17,8 @@ import PrivateRoute from './components/PrivateRoute.jsx';
 import AddOrEditSite from './pages/sites/AddOrEditSite.jsx';
 import AddOrEditMachine from './pages/machines/AddOrEditMachine.jsx';
 import OnderhoudenMachineOverzicht from './pages/onderhouden/OnderhoudenMachineOverzicht.jsx';
+import './i18n.js';
+import Preferences from './pages/Preferences.jsx';
 
 const router = createBrowserRouter([
   {
@@ -29,6 +31,16 @@ const router = createBrowserRouter([
           {
             index: true,
             element: <Navigate replace to='/dashboard' />,
+          },
+        ],
+      },
+      {
+        path: '/preferences',
+        element: <PrivateRoute />,
+        children: [
+          {
+            index: true,
+            element: <Preferences />,
           },
         ],
       },

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Stage, Layer, Group } from 'react-konva';
 import { MdFactory } from 'react-icons/md';
+import { useTranslation } from 'react-i18next';
 
 const factoryZones = [
   { xMin: 320, xMax: 750, yMin: 130, yMax: 370 }, 
@@ -23,6 +24,7 @@ const isOverlapping = (machine, machines) => {
 };
 
 const Grondplan = ({ machines }) => {
+  const {t} = useTranslation();
   const [randomizedMachines, setRandomizedMachines] = useState([]);
   const [selectedMachine, setSelectedMachine] = useState(null);
 
@@ -99,16 +101,16 @@ const Grondplan = ({ machines }) => {
       {selectedMachine && (
         <div className="mt-4 p-6 border border-gray-400 rounded-lg shadow-lg bg-gray-100" data-cy="machine-details">
           <h3 className="text-lg font-bold mb-2">{selectedMachine.name}</h3>
-          <p><strong>ID:</strong> {selectedMachine.id}</p>
-          <p><strong>Locatie:</strong> {selectedMachine.location}</p>
-          <p><strong>Status:</strong> {selectedMachine.machinestatus}</p>
-          <p><strong>Productie Status:</strong> {selectedMachine.productionstatus}</p>
+          <p><strong>{t('machine.id')}:</strong> {selectedMachine.id}</p>
+          <p><strong>{t('machine.location')}:</strong> {selectedMachine.location}</p>
+          <p><strong>{t('machine.status')}:</strong> {selectedMachine.machinestatus}</p>
+          <p><strong>{t('machine.production-status')}:</strong> {selectedMachine.productionstatus}</p>
           <button 
             className="mt-4 bg-red-600 text-white px-4 py-2 rounded-lg shadow-md hover:bg-red-700 transition"
             onClick={() => setSelectedMachine(null)}
             data-cy="close-machine-details"
           >
-            Sluiten
+            {t('close')}
           </button>
         </div>
       )}

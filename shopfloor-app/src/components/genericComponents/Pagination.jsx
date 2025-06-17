@@ -1,7 +1,11 @@
 import { FaArrowRightLong } from 'react-icons/fa6';
 import { FaArrowLeftLong } from 'react-icons/fa6';
+import { useTranslation } from 'react-i18next';
 
 export function Pagination({currentPage, setCurrentPage, totalPages, data}){
+
+  const { t } = useTranslation();
+
   const handlePageChange = (newPage) => {
     if(data && totalPages >= newPage && newPage > 0){
       setCurrentPage(newPage);
@@ -44,7 +48,7 @@ export function Pagination({currentPage, setCurrentPage, totalPages, data}){
         onClick={() => handlePageChange(currentPage + 1)}
         disabled={isNextDisabled}
       >
-        <span>Volgende</span>
+        <span>{t('next')}</span>
         <FaArrowRightLong className="transition-transform"/>
       </button>
     </div>

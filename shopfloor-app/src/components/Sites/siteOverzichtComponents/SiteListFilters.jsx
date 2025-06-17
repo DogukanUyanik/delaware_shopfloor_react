@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 export default function SiteListFilters({
   statusFilter,
   verantwoordelijkeFilter,
@@ -8,6 +10,7 @@ export default function SiteListFilters({
   onFilterChange,
   onResetFilters,
 }) {
+  const {t} = useTranslation();
   return (
     <div className="mb-6 p-4 rounded-md border border-gray-200">
       <div className="flex flex-wrap items-center">
@@ -16,7 +19,7 @@ export default function SiteListFilters({
           {/* Status filter */}
           <div className="mb-2 md:mb-0">
             <label htmlFor="status-filter" className="block text-sm text-gray-600 mb-1">
-              Status
+              {t('site-status')}
             </label>
             <select
               id="status-filter"
@@ -25,7 +28,7 @@ export default function SiteListFilters({
               className="border border-gray-300 rounded-md px-3 py-2 w-full md:w-auto"
               data-cy="status_filter"
             >
-              <option value="">Alle statussen</option>
+              <option value="">{t('site-all-statuses')}</option>
               {uniqueStatuses.map((status) => (
                 <option key={status} value={status}>
                   {status}
@@ -37,7 +40,7 @@ export default function SiteListFilters({
           {/* Verantwoordelijke filter */}
           <div className="mb-2 md:mb-0">
             <label htmlFor="verantwoordelijke-filter" className="block text-sm text-gray-600 mb-1">
-              Verantwoordelijke
+              {t('site.responsible')}
             </label>
             <select
               id="verantwoordelijke-filter"
@@ -46,7 +49,7 @@ export default function SiteListFilters({
               className="border border-gray-300 rounded-md px-3 py-2 w-full md:w-auto"
               data-cy="verantwoordelijke_filter"
             >
-              <option value="">Alle verantwoordelijken</option>
+              <option value="">{t('sites-all-responsible')}</option>
               {uniqueVerantwoordelijken.map((verantwoordelijke) => (
                 <option key={verantwoordelijke} value={verantwoordelijke}>
                   {verantwoordelijke}
@@ -58,7 +61,7 @@ export default function SiteListFilters({
           {/* Aantal machines filter */}
           <div className="mb-2 md:mb-0">
             <label htmlFor="machines-filter-min" className="block text-sm text-gray-600 mb-1">
-              Aantal machines
+              {t('sites-machine-amount')}
             </label>
             <div className="flex items-center gap-2">
               <input
@@ -91,7 +94,7 @@ export default function SiteListFilters({
               hover:cursor-pointer transition-all duration-300"
               data-cy="reset_filters"
             >
-              Filters wissen
+              {t('clear-filters')}
             </button>
           </div>
         </div>

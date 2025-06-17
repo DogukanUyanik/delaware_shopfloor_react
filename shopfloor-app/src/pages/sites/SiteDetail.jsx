@@ -11,6 +11,7 @@ import { IoMdAddCircleOutline } from 'react-icons/io';
 import PageHeader from '../../components/genericComponents/PageHeader';
 import GenericButton from '../../components/genericComponents/GenericButton';
 import { useAuth } from '../../contexts/auth';
+import { useTranslation } from 'react-i18next';
 
 const SiteDetails = () => {
   const { role } = useAuth();
@@ -36,13 +37,15 @@ const SiteDetails = () => {
     isLoading: siteLoading,
   } = useSWR(id ? `sites/${idAsNumber}` : null, getById);
 
+  const {t} = useTranslation();
+
   return (
     <>
       <AsyncData error={siteError} loading={siteLoading}>
         <div data-cy="site-details" className="flex justify-between items-center">
           <PageHeader title={`Site | ${site.sitename}`} onBackClick={handleOnClickBack}/>
           <div className="flex gap-4 items-center">
-            <GenericButton icon={FaMapMarkedAlt} onClick={handleShowGrondplan} text="Bekijk grondplan"/>
+            <GenericButton icon={FaMapMarkedAlt} onClick={handleShowGrondplan} text={t('site.floor-plan')}/>
             {role == 'VERANTWOORDELIJKE' &&
               <GenericButton icon={IoMdAddCircleOutline} onClick={handleAddMachine} text="Machine toevoegen"/>
             }
@@ -55,7 +58,8 @@ const SiteDetails = () => {
         />
 
         <Information 
-          info={'Verantwoordelijke: ' + site.verantwoordelijke?.lastname + ' ' + site.verantwoordelijke?.firstname}
+          info={t('site.responsible') + ' ' + site.verantwoordelijke?.lastname
+             + ' ' + site.verantwoordelijke?.firstname}
           icon={FaPerson}
         />
       
