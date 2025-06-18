@@ -34,7 +34,7 @@ const SitesOverzicht = () => {
         <PageHeader title="Sites" />
         {role === 'MANAGER' && 
             <GenericButton icon={IoMdAddCircleOutline} onClick={handleAddSite} 
-              text="Site toevoegen" dataCy="add-site-button" />
+              text={t('site.add')} dataCy="add-site-button" />
         }
       </div>
 

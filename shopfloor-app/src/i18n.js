@@ -117,6 +117,7 @@ i18next
           'site.error.1.1': 'An error occured while',
           'site.error.1.2': 'the site',
           'site.add-new': 'Add new site',
+          'site.add': 'Add site',
           'site-edit': 'Edit "{{sitename}}"',
           'information': 'Information',
           'site-overview-infobox': 
@@ -291,6 +292,7 @@ i18next
           'site.error.1.1': 'Er is een fout opgetreden bij het',
           'site.error.1.2': 'van de site.',
           'site.add-new': 'Nieuwe site toevoegen',
+          'site.add': 'Site toevoegen',
           'site-edit': '"{{sitename}}" wijzigen',
           'information': 'Informatie',
           'site-overview-infobox': 
