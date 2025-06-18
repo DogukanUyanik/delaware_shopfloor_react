@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { convertStatusI18n } from '../../genericComponents/StatusConverterI18n';
 
 export default function SiteListFilters({
   statusFilter,
@@ -31,7 +32,7 @@ export default function SiteListFilters({
               <option value="">{t('site-all-statuses')}</option>
               {uniqueStatuses.map((status) => (
                 <option key={status} value={status}>
-                  {status}
+                  {convertStatusI18n(t, status)}
                 </option>
               ))}
             </select>

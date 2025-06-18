@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { convertStatusI18n } from '../../genericComponents/StatusConverterI18n';
 
 const MachineListFilters = ({
   locatieFilter,
@@ -54,7 +55,7 @@ const MachineListFilters = ({
               <option value="">{t('machine.all-statuses')}</option>
               {uniqueStatuses.map((status) => (
                 <option key={status} value={status}>
-                  {status}
+                  {convertStatusI18n(t, status)}
                 </option>
               ))}
             </select>
@@ -75,7 +76,7 @@ const MachineListFilters = ({
               <option value="">{t('machine-all-production-statuses')}</option>
               {uniqueProductieStatuses.map((status) => (
                 <option key={status} value={status}>
-                  {status}
+                  {convertStatusI18n(t, status)} 
                 </option>
               ))}
             </select>

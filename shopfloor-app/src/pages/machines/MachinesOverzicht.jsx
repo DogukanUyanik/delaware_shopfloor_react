@@ -18,7 +18,7 @@ const MachinesOverzicht = () => {
 
   return (
     <>
-      <PageHeader title="Overzicht machines" />
+      <PageHeader title={t('machines-overview')} />
 
       <Information
         info={

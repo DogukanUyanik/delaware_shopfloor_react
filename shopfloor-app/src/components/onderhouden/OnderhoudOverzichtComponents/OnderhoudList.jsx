@@ -81,9 +81,9 @@ export default function OnderhoudList({machine = []}) {
   const handleGenerateRapport = async (rowData) => {
     rowData.machine = machine;
     const base64Logo = await fetchBase64Logo();
-    const date = new Date(rowData.datum).toLocaleDateString();
+    const date = new Date(rowData.executiondate).toLocaleDateString();
     const blob = await pdf(<PdfDocument data={rowData} base64Logo={base64Logo} />).toBlob();
-    saveAs(blob, `${rowData.id}-onderhoud-${date}_machine-${machine.code}.pdf`);
+    saveAs(blob, `${rowData.id}-${t('maintenance')}-${date}_${t('machine')}-${machine.code}.pdf`);
   };
 
   // Filter change handlers

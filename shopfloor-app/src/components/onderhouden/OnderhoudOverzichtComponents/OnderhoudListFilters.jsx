@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { convertStatusI18n } from '../../genericComponents/StatusConverterI18n';
 
 export default function OnderhoudListFilters({
   statusFilter,
@@ -29,7 +30,7 @@ export default function OnderhoudListFilters({
               <option value="">{t('maintenance.all-statuses')}</option>
               {uniqueStatuses.map((status) => (
                 <option key={status} value={status}>
-                  {status}
+                  {convertStatusI18n(t, status)}
                 </option>
               ))}
             </select>

@@ -112,6 +112,8 @@ i18next
           'maintenances-machine-overview-infobox': 
             'Following is an overview of all maintenances for this machine.\
              You can generate a report by clicking \'Generate report\'',
+          'site.added.success': 'Site successfully added!',
+          'site.updated.success': 'Site succesfully  updated!',
           'site.error.1.1': 'An error occured while',
           'site.error.1.2': 'the site',
           'site.add-new': 'Add new site',
@@ -174,6 +176,9 @@ i18next
           'roles.responsible': 'Site manager',
           'roles.technician': 'Technician',
           'site.floor-plan': 'View floor plan',
+          'site.detail.info': 
+          'Below you will find all data regarding this site and its machines. Click on a machine for more information.',
+          'machines-overview': 'Overview machines',
         },
       },
       nl: {
@@ -344,6 +349,9 @@ i18next
           'roles.responsible': 'Verantwoordelijke',
           'roles.technician': 'Technieker',
           'site.floor-plan' : 'Bekijk grondplan',
+          'site.detail.info': 
+          'Hieronder vindt u de gegevens van deze site en zijn machines. Klik op een machine voor meer informatie.',
+          'machines-overview': 'Overzicht machines',
         },
       },
     },

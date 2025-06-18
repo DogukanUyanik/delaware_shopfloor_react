@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Stage, Layer, Group } from 'react-konva';
 import { MdFactory } from 'react-icons/md';
 import { useTranslation } from 'react-i18next';
+import { convertStatusI18n } from '../../genericComponents/StatusConverterI18n';
 
 const factoryZones = [
   { xMin: 320, xMax: 750, yMin: 130, yMax: 370 }, 
@@ -103,8 +104,10 @@ const Grondplan = ({ machines }) => {
           <h3 className="text-lg font-bold mb-2">{selectedMachine.name}</h3>
           <p><strong>{t('machine.id')}:</strong> {selectedMachine.id}</p>
           <p><strong>{t('machine.location')}:</strong> {selectedMachine.location}</p>
-          <p><strong>{t('machine.status')}:</strong> {selectedMachine.machinestatus}</p>
-          <p><strong>{t('machine.production-status')}:</strong> {selectedMachine.productionstatus}</p>
+          <p><strong>{t('machine.status')}:</strong> {convertStatusI18n(t, selectedMachine.machinestatus)}</p>
+          <p><strong>{t('machine.production-status')}: </strong>
+            {convertStatusI18n(t, selectedMachine.productionstatus)}
+          </p>
           <button 
             className="mt-4 bg-red-600 text-white px-4 py-2 rounded-lg shadow-md hover:bg-red-700 transition"
             onClick={() => setSelectedMachine(null)}

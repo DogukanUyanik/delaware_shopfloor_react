@@ -53,7 +53,7 @@ const SiteDetails = () => {
         </div>
 
         <Information 
-          info="Hieronder vindt u de gegevens van deze site en zijn machines. Klik op een machine voor meer informatie."
+          info={t('site.detail.info')}
           icon={IoInformationCircleOutline}
         />
 
